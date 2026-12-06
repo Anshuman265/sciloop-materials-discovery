@@ -1,0 +1,192 @@
+{
+  "inputs": {
+    "wbm_oracle_labels.csv": {
+      "size": 4487671,
+      "sha256": "4a09fb0fd8c0e0a2e3c9f3e373d03bfa6e980f5d51e1219e0efbb8476633e833"
+    },
+    "initial_labeled_seed.csv": {
+      "size": 4189,
+      "sha256": "8542d940619612e03355318a03bfbe5af60789c6288dcc53c485c017860f2554"
+    },
+    "initial_unlabeled_pool.csv": {
+      "size": 7525740,
+      "sha256": "bca841280490855fe3876a2551554523ce52cb85f3a16daa5cd97268c0b94283"
+    },
+    "round_01_random_selected.csv": {
+      "size": 4456,
+      "sha256": "e01a280f967dae07b173c0e17ccd70ba5a6c65257f68f0f45df896d99e6a194b"
+    },
+    "round_01_random_revealed.csv": {
+      "size": 2117,
+      "sha256": "1308d859f567def664a6421bbcb6965ab03cd83382d75b0928192ff381320669"
+    },
+    "round_01_uncertainty_selected.csv": {
+      "size": 4709,
+      "sha256": "59f8d3ce6e987d5b961a6ad05e38c377d24da8fc09569060980dd521e0a33a01"
+    },
+    "round_01_uncertainty_revealed.csv": {
+      "size": 2097,
+      "sha256": "9e87d9268d967b511ec4bf1e5f26b19c4a33eefcc3ef04b5999c905a038a70a0"
+    },
+    "round_01_hybrid_selected.csv": {
+      "size": 4246,
+      "sha256": "f804eae0b4aa5a6450c95125b425bc1834927c6fa29e8526d50e50eb4387a80a"
+    },
+    "round_01_hybrid_revealed.csv": {
+      "size": 2096,
+      "sha256": "330be16010d94a5bdd93df2eb943192bed5bd80e636cbdc4d8d5c1bfcebf06f9"
+    },
+    "ensemble/model_0.pt": {
+      "size": 1204995,
+      "sha256": "f0ef296ce7238556414b3a79cc248556c5080b57203a09c30aaf520cf61aa17a"
+    },
+    "ensemble/model_1.pt": {
+      "size": 1204995,
+      "sha256": "a72ff33961f4efa7c927f6a2da84210a3888af7650ba42d07120a659c41a1e78"
+    },
+    "ensemble/model_2.pt": {
+      "size": 1204995,
+      "sha256": "bebe1a9b4135ea985de592d9e24f9b8cd4d4d26dc7cdd6721ea6d6a8daec19b2"
+    },
+    "ensemble/model_3.pt": {
+      "size": 1204995,
+      "sha256": "01083ab71a7dcb26fe3b7a5a4c1f17a6effb7e77a37d692f1814e29afdb60f28"
+    },
+    "ensemble/model_4.pt": {
+      "size": 1204995,
+      "sha256": "76bb51f855e68451724f69f36d8ed0005879c056ae871487fbb3267e23f3c332"
+    },
+    "wbm_prepared/embeddings.npy": {
+      "size": 861920896,
+      "sha256": "a18bc107d12f2f099aa5ccfda2d973fadbc4dcda9829962fb1af8d0bad7ecff1"
+    },
+    "wbm_prepared/offsets.npy": {
+      "size": 1724040,
+      "sha256": "d169c4d297242ad6ef37d211150772f3753b116991780f7ca10438574c54e95d"
+    },
+    "wbm_prepared/ids.npy": {
+      "size": 17239168,
+      "sha256": "77cae34e710b0156ca05fc8d981bce362172b4e77c78399a2afbe3d2d8ff8502"
+    },
+    "mp_prepared/mp_embeddings.npy": {
+      "size": 2490479232,
+      "sha256": "807b2845d069a106e57b7c6580f545c810a2972f52f2ce461a760ccd1017b5b5"
+    },
+    "mp_prepared/offsets.npy": {
+      "size": 1237880,
+      "sha256": "2ad70690aec2a2a3fdba2cefd63383f1204a3484e8661975f75813f116b0de60"
+    },
+    "mp_prepared/targets.npy": {
+      "size": 619000,
+      "sha256": "1e980b52c12d9e1d0bf219f86acad073a4a24c630eafcb2675cfb4cbc5069050"
+    },
+    "mp_prepared/chemical_splits.npz": {
+      "size": 1238462,
+      "sha256": "07c95f4eb7bf4a3a1a975c68613b530c201dd5a0827cd167c03f409ef381b935"
+    }
+  },
+  "experiments": {
+    "greedy": {
+      "exists": true,
+      "entries": [
+        "round_01",
+        "round_02",
+        "round_02_corrected",
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ],
+      "complete_rounds": [
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ]
+    },
+    "random": {
+      "exists": true,
+      "entries": [
+        "backup_log.jsonl",
+        "config_snapshot.toml",
+        "oracle_reveals.jsonl",
+        "round_01",
+        "round_02",
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ],
+      "complete_rounds": [
+        "round_01",
+        "round_02",
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ]
+    },
+    "uncertainty": {
+      "exists": false,
+      "entries": [],
+      "complete_rounds": []
+    },
+    "hybrid": {
+      "exists": false,
+      "entries": [],
+      "complete_rounds": []
+    }
+  },
+  "locks": {},
+  "smoke_dirs": [
+    "p2-20261202"
+  ]
+}

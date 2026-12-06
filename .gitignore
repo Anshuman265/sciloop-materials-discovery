@@ -1,0 +1,27 @@
+# Python / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# Secrets and local environment (never commit)
+.env
+.env.*
+*.pem
+*.key
+rclone.conf
+.claude/
+CLAUDE.md
+
+# Local-only material (not for publication)
+private/
+
+# Large or third-party data: download or regenerate (see README "Data")
+/data/
+analysis/external/wbm-summary.csv.gz
+analysis/data/heldout_predictions.npz
+*.pt
+*.ckpt

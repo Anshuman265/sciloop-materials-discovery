@@ -1,0 +1,368 @@
+[
+ {
+  "policy": "pretrained",
+  "round": 0,
+  "dir": "/workspace/ENM5310/ensemble",
+  "first": true
+ },
+ {
+  "policy": "greedy",
+  "round": 1,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_01"
+ },
+ {
+  "policy": "greedy",
+  "round": 2,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_02"
+ },
+ {
+  "policy": "greedy",
+  "round": 3,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_03"
+ },
+ {
+  "policy": "greedy",
+  "round": 4,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_04"
+ },
+ {
+  "policy": "greedy",
+  "round": 5,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_05"
+ },
+ {
+  "policy": "greedy",
+  "round": 6,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_06"
+ },
+ {
+  "policy": "greedy",
+  "round": 7,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_07"
+ },
+ {
+  "policy": "greedy",
+  "round": 8,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_08"
+ },
+ {
+  "policy": "greedy",
+  "round": 9,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_09"
+ },
+ {
+  "policy": "greedy",
+  "round": 10,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_10"
+ },
+ {
+  "policy": "greedy",
+  "round": 11,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_11"
+ },
+ {
+  "policy": "greedy",
+  "round": 12,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_12"
+ },
+ {
+  "policy": "greedy",
+  "round": 13,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_13"
+ },
+ {
+  "policy": "greedy",
+  "round": 14,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_14"
+ },
+ {
+  "policy": "greedy",
+  "round": 15,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_15"
+ },
+ {
+  "policy": "greedy",
+  "round": 16,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_16"
+ },
+ {
+  "policy": "greedy",
+  "round": 17,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_17"
+ },
+ {
+  "policy": "greedy",
+  "round": 18,
+  "dir": "/workspace/ENM5310/active_learning/greedy/round_18"
+ },
+ {
+  "policy": "random",
+  "round": 1,
+  "dir": "/workspace/ENM5310/active_learning/random/round_01"
+ },
+ {
+  "policy": "random",
+  "round": 2,
+  "dir": "/workspace/ENM5310/active_learning/random/round_02"
+ },
+ {
+  "policy": "random",
+  "round": 3,
+  "dir": "/workspace/ENM5310/active_learning/random/round_03"
+ },
+ {
+  "policy": "random",
+  "round": 4,
+  "dir": "/workspace/ENM5310/active_learning/random/round_04"
+ },
+ {
+  "policy": "random",
+  "round": 5,
+  "dir": "/workspace/ENM5310/active_learning/random/round_05"
+ },
+ {
+  "policy": "random",
+  "round": 6,
+  "dir": "/workspace/ENM5310/active_learning/random/round_06"
+ },
+ {
+  "policy": "random",
+  "round": 7,
+  "dir": "/workspace/ENM5310/active_learning/random/round_07"
+ },
+ {
+  "policy": "random",
+  "round": 8,
+  "dir": "/workspace/ENM5310/active_learning/random/round_08"
+ },
+ {
+  "policy": "random",
+  "round": 9,
+  "dir": "/workspace/ENM5310/active_learning/random/round_09"
+ },
+ {
+  "policy": "random",
+  "round": 10,
+  "dir": "/workspace/ENM5310/active_learning/random/round_10"
+ },
+ {
+  "policy": "random",
+  "round": 11,
+  "dir": "/workspace/ENM5310/active_learning/random/round_11"
+ },
+ {
+  "policy": "random",
+  "round": 12,
+  "dir": "/workspace/ENM5310/active_learning/random/round_12"
+ },
+ {
+  "policy": "random",
+  "round": 13,
+  "dir": "/workspace/ENM5310/active_learning/random/round_13"
+ },
+ {
+  "policy": "random",
+  "round": 14,
+  "dir": "/workspace/ENM5310/active_learning/random/round_14"
+ },
+ {
+  "policy": "random",
+  "round": 15,
+  "dir": "/workspace/ENM5310/active_learning/random/round_15"
+ },
+ {
+  "policy": "random",
+  "round": 16,
+  "dir": "/workspace/ENM5310/active_learning/random/round_16"
+ },
+ {
+  "policy": "random",
+  "round": 17,
+  "dir": "/workspace/ENM5310/active_learning/random/round_17"
+ },
+ {
+  "policy": "random",
+  "round": 18,
+  "dir": "/workspace/ENM5310/active_learning/random/round_18"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 1,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_01"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 2,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_02"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 3,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_03"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 4,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_04"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 5,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_05"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 6,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_06"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 7,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_07"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 8,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_08"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 9,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_09"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 10,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_10"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 11,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_11"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 12,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_12"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 13,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_13"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 14,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_14"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 15,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_15"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 16,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_16"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 17,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_17"
+ },
+ {
+  "policy": "uncertainty",
+  "round": 18,
+  "dir": "/workspace/ENM5310/active_learning/uncertainty/round_18"
+ },
+ {
+  "policy": "hybrid",
+  "round": 1,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_01"
+ },
+ {
+  "policy": "hybrid",
+  "round": 2,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_02"
+ },
+ {
+  "policy": "hybrid",
+  "round": 3,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_03"
+ },
+ {
+  "policy": "hybrid",
+  "round": 4,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_04"
+ },
+ {
+  "policy": "hybrid",
+  "round": 5,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_05"
+ },
+ {
+  "policy": "hybrid",
+  "round": 6,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_06"
+ },
+ {
+  "policy": "hybrid",
+  "round": 7,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_07"
+ },
+ {
+  "policy": "hybrid",
+  "round": 8,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_08"
+ },
+ {
+  "policy": "hybrid",
+  "round": 9,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_09"
+ },
+ {
+  "policy": "hybrid",
+  "round": 10,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_10"
+ },
+ {
+  "policy": "hybrid",
+  "round": 11,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_11"
+ },
+ {
+  "policy": "hybrid",
+  "round": 12,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_12"
+ },
+ {
+  "policy": "hybrid",
+  "round": 13,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_13"
+ },
+ {
+  "policy": "hybrid",
+  "round": 14,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_14"
+ },
+ {
+  "policy": "hybrid",
+  "round": 15,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_15"
+ },
+ {
+  "policy": "hybrid",
+  "round": 16,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_16"
+ },
+ {
+  "policy": "hybrid",
+  "round": 17,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_17"
+ },
+ {
+  "policy": "hybrid",
+  "round": 18,
+  "dir": "/workspace/ENM5310/active_learning/hybrid/round_18"
+ }
+]

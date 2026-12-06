@@ -1,0 +1,22 @@
+{
+ "pool_context_DRETRO": {
+  "pool_n": 215288,
+  "pool_F_n": 7489,
+  "pool_F_share": 0.03478596113113597,
+  "pool_F_hit_rate_DRETRO": 0.7061022833489118,
+  "pool_nonF_hit_rate_DRETRO": 0.5307484636595942,
+  "pool_F_le0_given_hit_DRETRO": 0.37367624810892586,
+  "pool_nonF_le0_given_hit_DRETRO": 0.2805266164350026,
+  "pool_F_pred_stable_round1": 5053,
+  "pool_F_share_of_lowest_mu_1000_round1": 0.094,
+  "seed_F_n": 6,
+  "seed_F_hits": 6
+ },
+ "astra_hit_chemsys_distinct": 368,
+ "astra_max_picks_per_chemsys_per_round": 3,
+ "astra_F_picks": 291,
+ "astra_F_picks_from_F_hypotheses": 290,
+ "astra_F_picks_outside_F_hypotheses": 1,
+ "astra_Pa_picks": 3,
+ "astra_actinide_picks": 19
+}

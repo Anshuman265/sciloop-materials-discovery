@@ -1,0 +1,8 @@
+policy,n_acquired,hits_le_0.1_ORACLE,n_le_0_ORACLE,lowest_e_hull_ORACLE,lowest_e_hull_material,lowest_e_hull_formula,lowest_e_form_wbm_ORACLE,lowest_e_form_wbm_material,lowest_e_form_wbm_formula,lowest_e_form_mp2020_ORACLE,lowest_e_form_mp2020_material,lowest_e_form_mp2020_formula
+llm_fable_s0,500,477,336,-0.528483,wbm-5-16613,P1 Pa4 Se3,-4.583,wbm-1-14759,F2 Yb1,-4.559807,wbm-1-14759,F2 Yb1
+llm_s0,500,466,246,-0.579347,wbm-4-13919,Ac1 Ga1 Pt2,-3.731,wbm-1-14794,Ca4 F12 Rb4,-3.719829,wbm-1-14794,Ca4 F12 Rb4
+llm_carbon_s0,500,477,333,-0.528483,wbm-5-16613,P1 Pa4 Se3,-3.34,wbm-2-37146,Cs2 F5 K1 O1 Ti1,-3.321913,wbm-2-37146,Cs2 F5 K1 O1 Ti1
+greedy,500,482,347,-0.464264,wbm-4-17664,K1 Pa1 Se2,-4.583,wbm-1-14759,F2 Yb1,-4.559807,wbm-1-14759,F2 Yb1
+random,500,274,77,-2.312996,wbm-5-6917,F6 Pa1 Pd1,-3.939,wbm-1-24974,Ce2 F8 Li2,-3.919415,wbm-1-24974,Ce2 F8 Li2
+uncertainty,500,106,28,-1.517872,wbm-2-7138,Br2 Er2,-3.842,wbm-1-39024,La4 O6,-3.818507,wbm-1-39024,La4 O6
+hybrid,500,147,36,-0.358124,wbm-2-10125,Cl6 Cs2,-4.176,wbm-1-44233,F2 Nd2 O2,-4.153762,wbm-1-44233,F2 Nd2 O2

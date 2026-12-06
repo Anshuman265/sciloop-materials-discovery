@@ -1,0 +1,22 @@
+round,family,n,hits_ORACLE,hit_rate,n_le_0_ORACLE,frac_le_0,n_le_0.05_ORACLE,median_e_hull_ORACLE,min_e_hull_ORACLE
+1,"F-containing (lowest mu, 1 per chemsys)",25,25,1.0,21,0.84,24,-0.080997,-0.238998
+1,Ni-containing probes,15,14,0.9333333333333333,2,0.13333333333333333,8,0.045391,-0.032955
+1,greedy reference (excl. Rh/Hf/Zr/Pu),35,31,0.8857142857142857,14,0.4,26,0.005071,-0.195297
+1,"non-F binaries (lowest mu, 1 per chemsys)",25,23,0.92,14,0.56,21,-0.001191,-0.30906
+2,"F-containing (lowest mu, 1 per chemsys)",45,45,1.0,29,0.6444444444444445,43,-0.020122,-0.254627
+2,Ni-containing probes,15,15,1.0,11,0.7333333333333333,14,-0.055787,-0.100618
+2,greedy reference (excl. Rh/Hf/Zr/Pu),15,15,1.0,10,0.6666666666666666,15,-0.026581,-0.130043
+2,"non-F binaries (lowest mu, 1 per chemsys)",25,24,0.96,9,0.36,18,0.00436,-0.267131
+3,"F-containing (lowest mu, 1 per chemsys)",60,60,1.0,42,0.7,56,-0.0757785,-0.259077
+3,Ni-containing probes,12,12,1.0,4,0.3333333333333333,10,0.017483,-0.139646
+3,greedy reference (excl. Rh/Hf/Zr/Pu),10,10,1.0,7,0.7,9,-0.0743785,-0.267691
+3,"non-F binaries (lowest mu, 1 per chemsys)",18,18,1.0,15,0.8333333333333334,17,-0.06812499999999999,-0.327941
+4,"F-containing (lowest mu, 1 per chemsys)",70,70,1.0,51,0.7285714285714285,70,-0.0519805,-0.30429
+4,greedy reference (excl. Rh/Hf/Zr/Pu),10,9,0.9,7,0.7,8,-0.0711955,-0.287516
+4,"non-F binaries (lowest mu, 1 per chemsys)",20,20,1.0,14,0.7,19,-0.037661,-0.340295
+5,"F-containing (lowest mu, 1 per chemsys)",90,85,0.9444444444444444,55,0.6111111111111112,79,-0.01268,-0.229472
+5,"non-F binaries (lowest mu, 1 per chemsys)",10,10,1.0,8,0.8,10,-0.137877,-0.330503
+all,"F-containing (lowest mu, 1 per chemsys)",290,285,0.9827586206896551,198,0.6827586206896552,272,-0.0519805,-0.30429
+all,Ni-containing probes,42,41,0.9761904761904762,17,0.40476190476190477,32,0.008584999999999999,-0.139646
+all,greedy reference (excl. Rh/Hf/Zr/Pu),70,65,0.9285714285714286,38,0.5428571428571428,58,-0.016910500000000002,-0.287516
+all,"non-F binaries (lowest mu, 1 per chemsys)",98,95,0.9693877551020408,60,0.6122448979591837,85,-0.010377,-0.340295

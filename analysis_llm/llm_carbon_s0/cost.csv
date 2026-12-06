@@ -1,0 +1,6 @@
+round,api_calls,input_tokens,cached_input_tokens,output_tokens,thinking_tokens,api_usd,api_usd_reported,campaign_api_usd_through_round,api_seconds,served_models,served_providers,round_wall_minutes,train_seconds,gpu
+1,1,13679,0,2652,10838,0.324516,0.324516,0.324516,182.33,google/gemini-4-carbon,Google,9.6,365.6,NVIDIA A100-SXM4-40GB
+2,1,16346,0,3305,20267,0.536824,0.536824,0.86134,265.17,google/gemini-4-carbon,Google,11.15,352.7,NVIDIA A100-SXM4-40GB
+3,1,18811,0,5063,12408,0.424664,0.424664,1.286004,193.16,google/gemini-4-carbon,Google,10.05,356.2,NVIDIA A100-SXM4-40GB
+4,2,46128,0,7861,23516,0.812052,0.812052,2.098056,384.19,google/gemini-4-carbon,Google,14.32,416.8,NVIDIA A100-SXM4-40GB
+5,1,23401,0,3109,12111,0.398004,0.398004,2.49606,204.24,google/gemini-4-carbon,Google,10.93,388.3,NVIDIA A100-SXM4-40GB

@@ -1,0 +1,13 @@
+predicted stable n = 111 stable frac 0.757
+  low-sigma half  n=56 stable frac 0.857 | mean mu +0.015
+  high-sigma half n=55 stable frac 0.655 | mean mu +0.049
+  Spearman(sigma, y) among predicted stable: 0.32 | partial (controlling mu, rank-residual): 0.018
+  Brier: calibrated P(stable) 0.1658 | mu-only logistic-free baseline (1[mu<=tau]) 0.23
+  reliability P in [0.00,0.25): n= 53 mean P 0.102 observed 0.132
+  reliability P in [0.25,0.50): n= 36 mean P 0.387 observed 0.333
+  reliability P in [0.50,0.75): n= 31 mean P 0.629 observed 0.548
+  reliability P in [0.75,0.90): n= 49 mean P 0.837 observed 0.796
+  reliability P in [0.90,1.01): n= 31 mean P 0.918 observed 0.903
+  residual low sigma: median +0.0209 mean +0.0238 skew -0.42
+  residual high sigma: median -0.0659 mean -0.1396 skew -3.44
+  partial corr(sigma, y | mu) among predicted stable: +0.038  bootstrap 95% [-0.164, +0.243]

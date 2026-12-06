@@ -1,0 +1,21 @@
+nu=2: floor a=0.0407  k=5.78 (sqrt k=2.40)  nll=-109.1
+nu=4: floor a=0.0517  k=7.95 (sqrt k=2.82)  nll=-106.9
+nu=10: floor a=0.0628  k=12.11 (sqrt k=3.48)  nll=-95.3
+nu=1e+06: floor a=0.0700  k=25.87 (sqrt k=5.09)  nll=-74.6
+5-fold CV coverage of nominal 90% interval: 0.895
+
+POOL random r02: E[hits] of greedy uses calibrated t predictive; pool mean P(stable)=0.535
+ greedy (argmin mu)                           ov_greedy 100 | chemsys  91 | mean mu -0.013 | n mu>0.1   0 | med rank     49 | max rank     99 | mean sigma 0.0076 | E[hits]  94.1
+ greedy by calibrated P(stable)               ov_greedy  54 | chemsys  92 | mean mu -0.011 | n mu>0.1   0 | med rank     84 | max rank    336 | mean sigma 0.0038 | E[hits]  94.8
+ B member-TS argmin f_m   rep0                ov_greedy  27 | chemsys  89 | mean mu +0.002 | n mu>0.1   0 | med rank    542 | max rank 108972 | mean sigma 0.0228 | E[hits]  85.4
+ R member-TS margin (tau-f_m)/sig_eps rep0    ov_greedy  71 | chemsys  94 | mean mu -0.012 | n mu>0.1   0 | med rank     57 | max rank    327 | mean sigma 0.0060 | E[hits]  94.5
+ B member-TS argmin f_m   rep1                ov_greedy  23 | chemsys  84 | mean mu +0.003 | n mu>0.1   0 | med rank    854 | max rank 109167 | mean sigma 0.0232 | E[hits]  84.6
+ R member-TS margin (tau-f_m)/sig_eps rep1    ov_greedy  67 | chemsys  92 | mean mu -0.012 | n mu>0.1   0 | med rank     58 | max rank    504 | mean sigma 0.0059 | E[hits]  94.5
+ B member-TS argmin f_m   rep2                ov_greedy  27 | chemsys  84 | mean mu +0.004 | n mu>0.1   0 | med rank    656 | max rank 109167 | mean sigma 0.0240 | E[hits]  84.5
+ R member-TS margin (tau-f_m)/sig_eps rep2    ov_greedy  70 | chemsys  93 | mean mu -0.012 | n mu>0.1   0 | med rank     57 | max rank    504 | mean sigma 0.0059 | E[hits]  94.5
+ tempered member-TS margin, s=0.5             ov_greedy  69 | chemsys  95 | mean mu -0.012 | n mu>0.1   0 | med rank     62 | max rank    250 | mean sigma 0.0049 | E[hits]  94.7
+ tempered member-TS margin, s=2.0             ov_greedy  39 | chemsys  94 | mean mu -0.009 | n mu>0.1   0 | med rank    180 | max rank  11274 | mean sigma 0.0092 | E[hits]  93.2
+ Dirichlet(0.1) weights margin                ov_greedy  75 | chemsys  94 | mean mu -0.012 | n mu>0.1   0 | med rank     58 | max rank    299 | mean sigma 0.0056 | E[hits]  94.6
+ Dirichlet(1.0) weights margin                ov_greedy  69 | chemsys  95 | mean mu -0.012 | n mu>0.1   0 | med rank     62 | max rank    241 | mean sigma 0.0047 | E[hits]  94.8
+ low-rank Gaussian s=1 (einsum)               ov_greedy  12 | chemsys  96 | mean mu +0.156 | n mu>0.1  61 | med rank 130641 | max rank 208766 | mean sigma 0.1384 | E[hits]  53.2
+ replicate-pair overlap (recommended): [91, 91, 95, 90, 91, 91, 85, 94, 89, 90]

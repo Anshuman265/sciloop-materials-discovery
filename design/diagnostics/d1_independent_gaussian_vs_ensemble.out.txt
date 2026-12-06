@@ -1,0 +1,28 @@
+SEED n 200 MAE 0.1361 bias -0.0579 stable frac 0.515
+ z: rms 8.46 MAD-scale 4.04 q50|z| 2.67 q95|z| 20.27 cov2 0.355
+  s 1 cov(|e|<=2 s sd) 0.355
+  s 2 cov(|e|<=2 s sd) 0.655
+  s 3 cov(|e|<=2 s sd) 0.78
+  s 5 cov(|e|<=2 s sd) 0.865
+  s 8 cov(|e|<=2 s sd) 0.915
+ spearman sigma,|err| 0.46 kurtosis z 7.5
+
+POOL N 215188 mu sd 0.259 sigma median 0.0233 mu gap top100->top1000 0.0063 sigma median among greedy top1000 0.0055
+ member-deviation corr offdiag mean -0.249
+ greedy                                     overlap_greedy 100 | chemsys  91 | max top-chemsys   2 | mean mu -0.013 | median mu-rank     49 | max rank     99
+ A single-draw top-k iid N, s=1             overlap_greedy   0 | chemsys 100 | max top-chemsys   1 | mean mu +0.143 | median mu-rank 125787 | max rank 204778
+ A per-slot iid N, s=1                      overlap_greedy   1 | chemsys  99 | max top-chemsys   2 | mean mu +0.246 | median mu-rank 155777 | max rank 210479
+ A single-draw top-k iid N, s=3             overlap_greedy   0 | chemsys  99 | max top-chemsys   2 | mean mu +0.392 | median mu-rank 180660 | max rank 214685
+ A per-slot iid N, s=3                      overlap_greedy   0 | chemsys  93 | max top-chemsys   3 | mean mu +0.675 | median mu-rank 201414 | max rank 214685
+ A single-draw top-k iid N, s=6             overlap_greedy   0 | chemsys  98 | max top-chemsys   2 | mean mu +0.589 | median mu-rank 195151 | max rank 214935
+ A per-slot iid N, s=6                      overlap_greedy   0 | chemsys  92 | max top-chemsys   4 | mean mu +0.847 | median mu-rank 208938 | max rank 214951
+ B member TS per slot (m~U)                 overlap_greedy  25 | chemsys  87 | max top-chemsys   4 | mean mu +0.002 | median mu-rank    640 | max rank 109167
+ C low-rank only (lam=1), s=1               overlap_greedy  16 | chemsys  97 | max top-chemsys   2 | mean mu +0.147 | median mu-rank 130375 | max rank 208766
+ C factorized lam=0.5, s=1                  overlap_greedy   1 | chemsys  98 | max top-chemsys   2 | mean mu +0.239 | median mu-rank 154459 | max rank 211487
+ C factorized lam=0.5, t4 resid, s=1        overlap_greedy   0 | chemsys 100 | max top-chemsys   1 | mean mu +0.366 | median mu-rank 174777 | max rank 214698
+ C low-rank only (lam=1), s=3               overlap_greedy   1 | chemsys  92 | max top-chemsys   3 | mean mu +0.513 | median mu-rank 187590 | max rank 214527
+ C factorized lam=0.5, s=3                  overlap_greedy   0 | chemsys  93 | max top-chemsys   2 | mean mu +0.613 | median mu-rank 197596 | max rank 214953
+ C factorized lam=0.5, t4 resid, s=3        overlap_greedy   0 | chemsys  99 | max top-chemsys   2 | mean mu +0.542 | median mu-rank 196054 | max rank 213827
+ C low-rank only (lam=1), s=6               overlap_greedy   1 | chemsys  89 | max top-chemsys   3 | mean mu +0.750 | median mu-rank 204825 | max rank 214942
+ C factorized lam=0.5, s=6                  overlap_greedy   0 | chemsys  89 | max top-chemsys   3 | mean mu +0.799 | median mu-rank 206842 | max rank 214850
+ C factorized lam=0.5, t4 resid, s=6        overlap_greedy   0 | chemsys  99 | max top-chemsys   2 | mean mu +0.646 | median mu-rank 199686 | max rank 215169

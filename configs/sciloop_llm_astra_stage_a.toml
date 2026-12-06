@@ -1,0 +1,144 @@
+# SciLoop Stage A replay configuration: GPT-6.2 Astra (openai/gpt-6.2-astra), REPLAY ONLY.
+# Used by modal_llm.py::stage_a to re-plan the five saved llm_carbon_s0 round states (no campaign, no
+# reveal, no training). Copy of configs/sciloop_llm_fable_s0.toml with ONLY the [llm] model fields
+# (model, snapshot, provider pin, pricing, no allow_anthropic, spend caps) and the policy table changed.
+# Prompt, output schema, allocation, thresholds, max_tokens, effort (medium) and timeout are identical.
+#
+# Every table above [llm] is copied from configs/sciloop.toml (shared scientific
+# constants; a test enforces equality) with ONE documented exception: [budget]
+# n_rounds = 5 and oracle_budget = 700 (200 seed + 5 x 100) for this campaign.
+# configs/sciloop.toml itself is unchanged (18 rounds) and stays pinned by
+# configs/launch_manifest.json; the completed baselines are never rerun.
+#
+# --- copied from configs/sciloop.toml ---
+# SciLoop experiment configuration.
+#
+# Every scientific constant below is copied from the code that produced the
+# completed Greedy experiment (notebook cell 9, plus cell 81 for Round 1
+# acquisition). Changing any value in [training], [normalization] or [budget]
+# breaks comparability with Greedy.
+
+[paths]
+root = "/workspace/ENM5310"                  # Modal volume working directory
+wbm_dir = "wbm_prepared"                     # embeddings.npy, offsets.npy, ids.npy
+mp_dir = "mp_prepared"                       # mp_embeddings.npy, offsets.npy, targets.npy, chemical_splits.npz
+pretrained_dir = "ensemble"                  # model_{0..4}.pt (bare state_dicts)
+oracle_csv = "wbm_oracle_labels.csv"
+seed_csv = "initial_labeled_seed.csv"
+initial_pool_csv = "initial_unlabeled_pool.csv"
+round1_selected = "round_01_{policy}_selected.csv"
+round1_revealed = "round_01_{policy}_revealed.csv"
+experiment_dir = "active_learning/{policy}"  # round_XX/ subdirectories live here
+
+[storage]
+drive_remote = "gdrive:ENM5310"              # rclone copy target (never sync)
+backup = true
+
+[budget]
+initial_seed = 200
+acquisition_size = 100
+n_rounds = 5                                 # LLM campaign: 5 rounds (baselines: 18; compared on their first 5)
+oracle_budget = 700                          # initial_seed + n_rounds * acquisition_size = 200 + 5 * 100
+candidate_pool = 215488
+mp_structures = 154718
+stability_threshold = 0.1                    # eV/atom; hit = oracle_target <= threshold
+
+[model]
+input_dim = 128
+d_model = 128
+n_heads = 4
+n_layers = 2
+dropout = 0.1
+ensemble_size = 5
+
+[training]                                   # cell 9 constants
+batch_size = 64
+inference_batch_size = 512
+epochs = 5
+learning_rate = 5e-5
+weight_decay = 1e-4
+grad_clip = 1.0
+allow_tf32 = true
+
+[normalization]                              # chemical-split MP train statistics (verified in Phase 0)
+target_mean = 0.1740136593580246
+target_std = 0.45373836159706116
+
+[seeds]
+base_seed = 42                               # member seed = base_seed + 100 * round + member (cell 9)
+initial_seed_rng = 42                        # cell 80: default_rng(42) drew the 200 seed materials
+random_round1_rng = 43                       # cell 81: default_rng(43) drew Random Round 1
+random_round_rng = [43]                      # rounds >= 2: default_rng([43, round]) (approved Phase 0 decision)
+
+[llm]
+provider = "openrouter"                      # OpenAI-compatible Chat Completions (openai SDK, pinned in modal_llm.py)
+base_url = "https://openrouter.ai/api/v1"
+model = "openai/gpt-6.2-astra"              # paid; endpoint preflight before, identity check after; no fallback
+model_snapshot = "openai/gpt-6.2-astra-20261117"   # dated snapshot the pinned endpoint must serve (checked
+                                             # before every call); response.model must be `model` or this snapshot
+# Stage A (user request 2026-12-05). Snapshot taken from the OpenRouter endpoint list (not invented): every
+# endpoint names openai/gpt-6.2-astra-20261117. Endpoint pinned by exact tag: openai (provider "OpenAI",
+# standard tier, max output 128,000, strict structured outputs, reasoning_effort); never openai/fast,
+# openai/ultrafast, Google Vertex, Azure or Bedrock.
+api_key_env = "OPENROUTER_API_KEY"           # from the Modal secret `openrouter-api-key`; never logged
+reasoning_effort = "medium"                  # OpenRouter unified `reasoning.effort`; medium, as Carbon
+max_tokens = 32000                           # completion tokens incl. reasoning
+max_tokens_retry = 64000                     # used for the revision after a length finish
+request_timeout_s = 1800                     # client timeout per request (Qwen arm: default 600). Carbon measured
+                                             # 58-70 tokens/s in S1, so a 64k-token retry needs ~15-18 min
+max_revisions = 2                            # at most 2 revision calls (3 calls) per round
+min_quota = 5                                # per hypothesis; quotas sum to budget.acquisition_size
+min_n = 10                                   # fewer observations -> verdict inconclusive
+verdict_alpha = 0.05                         # one-sided exact sign tests
+wilson_conf = 0.90                           # two-sided Wilson interval for hit-rate criteria
+calibration_nu = 2.0                         # seed-only Student-t calibration (design d3, CV-selected)
+metadata_csv = "controller_data/controller_metadata.csv.gz"   # relative to the repository root
+metadata_sha256 = "c4238d590ec7446b001629700c3b83bc507957fcffe10eadf985484f42210987"
+seed_predictions_csv = "wbm_ensemble_predictions.csv"       # pretrained mu/sigma (label-free), under paths.root
+
+[llm.provider_prefs]                         # OpenRouter `provider` routing object, sent with every request
+require_parameters = true                    # only endpoints supporting every parameter (incl. structured outputs)
+only = ["openai"]                            # pinned endpoint tag (exact match in verify_model)
+ignore = ["anthropic", "google-vertex", "azure", "amazon-bedrock"]   # anthropic: required exclusion
+allow_fallbacks = false                      # never route to another provider
+
+[llm.pricing]                                # USD per 1M tokens; must name the configured model
+model = "openai/gpt-6.2-astra"
+source = "https://openrouter.ai/api/v1/models/openai/gpt-6.2-astra/endpoints, tag openai (checked 2026-12-05): prompt 0.000008, completion 0.00004, input_cache_read 0.0000004 USD/token"
+# Reasoning tokens are billed as output. Each response is priced by its UTC date, and
+# OpenRouter's reported usage.cost is also tracked (the larger counts). The preflight
+# refuses endpoints priced above these rates.
+[[llm.pricing.rates]]
+from = "2026-01-01"
+through = "9999-12-31"
+input = 8.0
+output = 40.0
+cached_input = 0.4
+
+[llm.spend]                                  # hard API caps (USD), checked before every call against
+dry_run_max_usd = 13.00                      #   Stage A aggregate cap (user, 2026-12-05); stage_a also caps at the remaining OpenRouter credit
+campaign_max_usd = 0.01                      #   replay only: no Astra campaign is approved (any call would exceed this)
+
+# Completed baselines: frozen. The controller refuses to run them.
+[policies.greedy]
+frozen = true
+rule = "greedy"
+
+[policies.random]
+frozen = true
+rule = "random"
+
+[policies.uncertainty]
+frozen = true
+rule = "uncertainty"
+
+[policies.hybrid]
+frozen = true
+rule = "hybrid"
+
+# Stage A replay arm; replicate 0 = the controller RNG stream of llm_carbon_s0 (the replayed states).
+[policies.llm_astra_stage_a]
+frozen = false
+rule = "llm_controller"
+planner = "openrouter"
+replicate = 0

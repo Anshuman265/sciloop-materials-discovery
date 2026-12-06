@@ -1,0 +1,14 @@
+state chars (compact JSON): 10120 | est tokens (chars/3.2): 3162
+  schema_version              23 chars
+  round                        1 chars
+  rounds_total                 2 chars
+  budget                     103 chars
+  history                     95 chars
+  surrogate_quality          260 chars
+  pool_overview              237 chars
+  arity_table                220 chars
+  element_table             3999 chars
+  element_pair_table        1147 chars
+  prototype_table           1901 chars
+  chemsys_tables            1938 chars
+n initial prototypes: 5199 | chemsys with >=5 candidates: 12764 | pred stable: 123046

@@ -1,0 +1,21 @@
+seed n=200  stable frac=0.515  mean resid=-0.0579  median resid=+0.0040
+
+(1-2) nu selection by 20x5-fold CV (held-out mean log-lik per point; coverage of central intervals)
+  nu      a   kappa  sigma_star  nll_full  cv_ll_per_point  cv_ll_se  cv_cov50  cv_cov80  cv_cov90  cv_cov95
+ 2.0 0.0407  5.7755      0.0186 -109.0602           0.5385    0.0043    0.4908    0.8072    0.9053    0.9422
+ 3.0 0.0473  6.9831      0.0193 -108.9917           0.5369    0.0051    0.5130    0.8000    0.8950    0.9348
+ 4.0 0.0517  7.9495      0.0196 -106.8908           0.5250    0.0058    0.5252    0.8050    0.8945    0.9285
+ 6.0 0.0573  9.5569      0.0196 -102.2196           0.4986    0.0072    0.5475    0.8185    0.8945    0.9250
+10.0 0.0628 12.1051      0.0188  -95.2813           0.4582    0.0099    0.5828    0.8400    0.8970    0.9265
+30.0 0.0683 18.5429      0.0163  -83.3231           0.3838    0.0174    0.6515    0.8765    0.9080    0.9328
+ inf 0.0700 25.8740      0.0140  -74.6481           0.3240    0.0287    0.7030    0.8882    0.9170    0.9365
+CV-selected nu: 2.0
+paired CV LL diff (per point, mean over 20 repeats): nu4-nu2 -0.0135 (sd 0.0023); nu4-gauss +0.2010 (sd 0.0256)
+
+(3) bootstrap B=2000, nu=4: a = 0.0517 [95% 0.0357, 0.0684]  kappa = 7.95 [5.00, 12.00]  sigma* = a/sqrt(kappa-1) = 0.0196 [0.0117, 0.0309]  corr(log a, log kappa) = -0.35
+
+(3) bootstrap B=2000, nu=2: a = 0.0407 [95% 0.0287, 0.0545]  kappa = 5.78 [3.77, 8.28]  sigma* = a/sqrt(kappa-1) = 0.0186 [0.0116, 0.0302]  corr(log a, log kappa) = -0.30
+(4) seed vs pool predicted_e_above_hull: KS D=0.045 p=0.79; seed median 0.0694 pool median 0.0709
+(4) seed vs pool uncertainty: KS D=0.063 p=0.39; seed median 0.0264 pool median 0.0258
+(4) seed sigma range 0.0019 0.1769 | seed points with sigma < 0.01: 40 | pool fraction sigma < 0.01: 0.255
+(4) lowest-sigma quartile of seed (n=50): |resid| median 0.0340 vs floor a(nu=4)=0.0517

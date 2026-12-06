@@ -1,0 +1,11 @@
+a,b,hits_a,hits_b,diff_points,fisher_p
+astra,fable,474,463,2.2,0.1927207250881698
+astra,carbon,474,475,-0.2,1.0
+fable,carbon,463,475,-2.4,0.14866592764374534
+astra,greedy_top100_same_state,474,460,2.8,0.0971261967377545
+fable,greedy_top100_same_state,463,460,0.6,0.8126361039593721
+carbon,greedy_top100_same_state,475,460,3.0,0.07180559615162366
+carbon,carbon_campaign_picks,475,477,-0.4,0.882582262598389
+fable,fable_campaign_historical (different states),463,477,-2.8,0.08268816302777117
+carbon,fable_campaign_historical (different states),475,477,-0.4,0.882582262598389
+astra,fable_campaign_historical (different states),474,477,-0.6,0.7698612346928422

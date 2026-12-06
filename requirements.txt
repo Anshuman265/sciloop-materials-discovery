@@ -1,0 +1,9 @@
+# CPU analysis, tests and Modal launch client (Python >= 3.11; developed on 3.12-3.13).
+# GPU training images are defined in modal_sciloop.py / modal_llm.py.
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.9
+torch>=2.4            # surrogate model definition (sciloop/model.py); CPU build is enough for tests
+modal>=1.0            # only needed to launch jobs or download the data volume
+openai>=1.0           # only needed for live LLM-controller runs (OpenRouter, OpenAI-compatible API)

@@ -1,0 +1,13 @@
+baseline,kind,n,hits_le_0.1,hit_rate,n_le_0,n_lt_minus0.5,note
+"greedy (active learning, measured)",measured,1800,1705.0,0.9472222222222222,1333.0,71.0,"18 rounds x 100, model retrained each round"
+"random (active learning, measured)",measured,1800,980.0,0.5444444444444444,267.0,5.0,"18 rounds x 100, model retrained each round"
+"uncertainty (active learning, measured)",measured,1800,285.0,0.15833333333333333,70.0,1.0,"18 rounds x 100, model retrained each round"
+"hybrid (active learning, measured)",measured,1800,469.0,0.26055555555555554,140.0,1.0,"18 rounds x 100, model retrained each round"
+"pretrained top-1800 by mu (static, no retraining)",derived,1800,1690.0,0.9388888888888889,1010.0,2.0,one-shot screening with the round-1 (MP-only) ensemble
+pretrained top-1800 by mu - 1*sigma (static LCB),derived,1800,1527.0,0.8483333333333334,753.0,10.0,optimistic bound
+pretrained top-1800 by mu + 1*sigma (static UCB-pessimistic),derived,1800,1720.0,0.9555555555555556,988.0,2.0,conservative bound
+"fewest elements, then smallest n_sites",derived,1800,734.0,0.4077777777777778,154.0,7.0,non-ML heuristic
+lowest WBM step (wbm-1 first),derived,1800,1031.0,0.5727777777777778,267.0,1.0,non-ML heuristic
+most negative e_form_per_atom_wbm (label-derived; leakage reference only),leaky reference,1800,1404.0,0.78,518.0,33.0,non-ML heuristic
+oracle top-1800 (upper bound),derived,1800,1800.0,1.0,1800.0,245.0,perfect knowledge
+random expectation (200 draws),derived,1800,966.95,0.5371944444444444,,,"sd 20.6, 95% [925, 1012]"

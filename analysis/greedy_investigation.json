@@ -1,0 +1,322 @@
+{
+  "baselines": [
+    {
+      "baseline": "greedy (active learning, measured)",
+      "kind": "measured",
+      "n": 1800,
+      "hits_le_0.1": 1705.0,
+      "hit_rate": 0.9472222222222222,
+      "n_le_0": 1333.0,
+      "n_lt_minus0.5": 71.0,
+      "note": "18 rounds x 100, model retrained each round"
+    },
+    {
+      "baseline": "random (active learning, measured)",
+      "kind": "measured",
+      "n": 1800,
+      "hits_le_0.1": 980.0,
+      "hit_rate": 0.5444444444444444,
+      "n_le_0": 267.0,
+      "n_lt_minus0.5": 5.0,
+      "note": "18 rounds x 100, model retrained each round"
+    },
+    {
+      "baseline": "uncertainty (active learning, measured)",
+      "kind": "measured",
+      "n": 1800,
+      "hits_le_0.1": 285.0,
+      "hit_rate": 0.15833333333333333,
+      "n_le_0": 70.0,
+      "n_lt_minus0.5": 1.0,
+      "note": "18 rounds x 100, model retrained each round"
+    },
+    {
+      "baseline": "hybrid (active learning, measured)",
+      "kind": "measured",
+      "n": 1800,
+      "hits_le_0.1": 469.0,
+      "hit_rate": 0.26055555555555554,
+      "n_le_0": 140.0,
+      "n_lt_minus0.5": 1.0,
+      "note": "18 rounds x 100, model retrained each round"
+    },
+    {
+      "baseline": "pretrained top-1800 by mu (static, no retraining)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 1690.0,
+      "hit_rate": 0.9388888888888889,
+      "n_le_0": 1010.0,
+      "n_lt_minus0.5": 2.0,
+      "note": "one-shot screening with the round-1 (MP-only) ensemble"
+    },
+    {
+      "baseline": "pretrained top-1800 by mu - 1*sigma (static LCB)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 1527.0,
+      "hit_rate": 0.8483333333333334,
+      "n_le_0": 753.0,
+      "n_lt_minus0.5": 10.0,
+      "note": "optimistic bound"
+    },
+    {
+      "baseline": "pretrained top-1800 by mu + 1*sigma (static UCB-pessimistic)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 1720.0,
+      "hit_rate": 0.9555555555555556,
+      "n_le_0": 988.0,
+      "n_lt_minus0.5": 2.0,
+      "note": "conservative bound"
+    },
+    {
+      "baseline": "fewest elements, then smallest n_sites",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 734.0,
+      "hit_rate": 0.4077777777777778,
+      "n_le_0": 154.0,
+      "n_lt_minus0.5": 7.0,
+      "note": "non-ML heuristic"
+    },
+    {
+      "baseline": "lowest WBM step (wbm-1 first)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 1031.0,
+      "hit_rate": 0.5727777777777778,
+      "n_le_0": 267.0,
+      "n_lt_minus0.5": 1.0,
+      "note": "non-ML heuristic"
+    },
+    {
+      "baseline": "most negative e_form_per_atom_wbm (label-derived; leakage reference only)",
+      "kind": "leaky reference",
+      "n": 1800,
+      "hits_le_0.1": 1404.0,
+      "hit_rate": 0.78,
+      "n_le_0": 518.0,
+      "n_lt_minus0.5": 33.0,
+      "note": "non-ML heuristic"
+    },
+    {
+      "baseline": "oracle top-1800 (upper bound)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 1800.0,
+      "hit_rate": 1.0,
+      "n_le_0": 1800.0,
+      "n_lt_minus0.5": 245.0,
+      "note": "perfect knowledge"
+    },
+    {
+      "baseline": "random expectation (200 draws)",
+      "kind": "derived",
+      "n": 1800,
+      "hits_le_0.1": 966.95,
+      "hit_rate": 0.5371944444444444,
+      "n_le_0": NaN,
+      "n_lt_minus0.5": NaN,
+      "note": "sd 20.6, 95% [925, 1012]"
+    }
+  ],
+  "greedy_vs_static_top1800_overlap": 344,
+  "anomalous": {
+    "definition": "oracle_target < -0.5 eV/atom (suspected sparse reference-hull artifact; hypothesis)",
+    "n_in_pool": 245,
+    "n_lt_minus1": 109,
+    "corr_with_uncorrected_wbm_hull": 0.7470045476627833,
+    "median_abs_mp2020_correction": 0.252667,
+    "median_target_minus_wbm_hull": -0.705392,
+    "top_elements": {
+      "Er": 73,
+      "Br": 72,
+      "Pa": 71,
+      "F": 66,
+      "Gd": 42,
+      "I": 42,
+      "Ac": 31,
+      "Pt": 29,
+      "Pm": 27,
+      "Te": 17,
+      "Se": 13,
+      "Li": 10
+    },
+    "top_chemsys": {
+      "Br-Er": 14,
+      "Gd-I": 12,
+      "Cr-F-Pa": 4,
+      "Br-Er-N": 4,
+      "Br-Er-H": 4,
+      "Pm-Pt": 4,
+      "Br-Er-K": 4,
+      "Ac-Pt": 4,
+      "Br-Er-Ge": 4,
+      "F-Fe-Pa": 3
+    },
+    "acquired_by_policy": {
+      "greedy": 71,
+      "random": 5,
+      "uncertainty": 1,
+      "hybrid": 1
+    },
+    "pretrained_mu_median": 0.04090326,
+    "n_consistent_with_wbm_hull(|target-wbm|<0.2)": 64,
+    "n_wbm_hull_ge_-0.2_but_target_lt_-0.5": 155,
+    "greedy_picks_in_consistent_family": 58
+  },
+  "protactinium": {
+    "n_Pa_in_pool": 1712,
+    "frac_of_pool": 0.007952138530712348,
+    "stable_frac_Pa": 0.8481308411214953,
+    "stable_frac_non_Pa": 0.5343531108364236,
+    "n_Pa_in_static_top1800": 25,
+    "greedy_Pa_picks_per_round": {
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 7,
+      "5": 21,
+      "6": 59,
+      "7": 89,
+      "8": 90,
+      "9": 99,
+      "10": 100,
+      "11": 100,
+      "12": 100,
+      "13": 100,
+      "14": 98,
+      "15": 62,
+      "16": 29,
+      "17": 52,
+      "18": 39
+    },
+    "interpretation": "hypothesis: MP has very few Pa reference phases, so Pa compounds sit far below a sparse hull; the label, not only the model, makes them look stable"
+  },
+  "hit_sensitivity": {
+    "greedy": {
+      "hits": 1705,
+      "hits_excluding_target_lt_-0.5": 1634,
+      "hits_excluding_Pa_compounds": 714,
+      "n_Pa_picks": 1050,
+      "hits_rounds_1_16": 1521,
+      "mean_target_of_hits": -0.15864693372434016,
+      "median_target_of_hits": -0.078068
+    },
+    "random": {
+      "hits": 980,
+      "hits_excluding_target_lt_-0.5": 975,
+      "hits_excluding_Pa_compounds": 970,
+      "n_Pa_picks": 15,
+      "hits_rounds_1_16": 867,
+      "mean_target_of_hits": 0.01545774081632653,
+      "median_target_of_hits": 0.0321105
+    },
+    "uncertainty": {
+      "hits": 285,
+      "hits_excluding_target_lt_-0.5": 284,
+      "hits_excluding_Pa_compounds": 283,
+      "n_Pa_picks": 3,
+      "hits_rounds_1_16": 252,
+      "mean_target_of_hits": 0.01936918245614035,
+      "median_target_of_hits": 0.042255
+    },
+    "hybrid": {
+      "hits": 469,
+      "hits_excluding_target_lt_-0.5": 468,
+      "hits_excluding_Pa_compounds": 464,
+      "n_Pa_picks": 8,
+      "hits_rounds_1_16": 425,
+      "mean_target_of_hits": 0.01191150319829424,
+      "median_target_of_hits": 0.034561
+    }
+  },
+  "greedy_picks": {
+    "mae_on_picks": 0.14756763907227777,
+    "bias_on_picks(pred-target)": 0.07975666030283333,
+    "mae_on_picks_excl_anomalous": 0.09915070582423367,
+    "frac_pred_le_0.1": 1.0,
+    "per_round_mae": {
+      "1": 0.0694,
+      "2": 0.0625,
+      "3": 0.0791,
+      "4": 0.0879,
+      "5": 0.0974,
+      "6": 0.1336,
+      "7": 0.107,
+      "8": 0.1208,
+      "9": 0.1209,
+      "10": 0.145,
+      "11": 0.1365,
+      "12": 0.0849,
+      "13": 0.0919,
+      "14": 0.0912,
+      "15": 0.0705,
+      "16": 0.0992,
+      "17": 0.656,
+      "18": 0.4024
+    },
+    "per_round_bias": {
+      "1": 0.0096,
+      "2": 0.0086,
+      "3": 0.0576,
+      "4": 0.0514,
+      "5": 0.0775,
+      "6": 0.0846,
+      "7": 0.0279,
+      "8": 0.0214,
+      "9": 0.0683,
+      "10": 0.1249,
+      "11": 0.0623,
+      "12": 0.0432,
+      "13": 0.0024,
+      "14": -0.0041,
+      "15": 0.0203,
+      "16": 0.0617,
+      "17": 0.6219,
+      "18": 0.0962
+    },
+    "per_round_pred_mean_max": {
+      "1": -0.0064,
+      "2": -0.0081,
+      "3": -0.007,
+      "4": -0.0097,
+      "5": -0.0104,
+      "6": -0.0187,
+      "7": -0.0307,
+      "8": -0.0314,
+      "9": -0.0366,
+      "10": -0.0464,
+      "11": -0.0734,
+      "12": -0.073,
+      "13": -0.0525,
+      "14": -0.0459,
+      "15": -0.0314,
+      "16": -0.0239,
+      "17": -0.028,
+      "18": -0.0703
+    }
+  },
+  "pool_supply": {
+    "n_stable_in_pool": 115577,
+    "n_pred_le_0.1_pretrained": 123046,
+    "precision_of_pred_le_0.1_pretrained": 0.7545470799538384
+  },
+  "leakage_evidence": {
+    "selection_reproduced_from_pre_reveal_predictions_all_rounds": {
+      "greedy": true,
+      "random": true,
+      "uncertainty": true,
+      "hybrid": true
+    },
+    "training_set_equals_seed_plus_revealed": {
+      "greedy": true,
+      "random": true,
+      "uncertainty": true,
+      "hybrid": true
+    },
+    "greedy_round1_hit_rate_with_MP_only_model": 0.92,
+    "note": "Round 1 uses an ensemble trained only on MP (no WBM labels) and already reaches this hit rate; high Greedy performance therefore does not require any WBM label leakage."
+  }
+}

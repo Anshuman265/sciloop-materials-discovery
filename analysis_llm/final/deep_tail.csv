@@ -1,0 +1,6 @@
+arm,n_le_-0.3,n_le_-0.3_actinide,n_le_-0.3_F,deepest
+Greedy,17,11,0,K1Pa1Se2 -0.464; Pa1Rb1Se2 -0.454; Cs2Pa2Se4 -0.444; Cs1Pa1Se2 -0.443; Na1Pa1Se2 -0.429
+Carbon,32,29,0,P1Pa4Se3 -0.528; P1Pa4Se3 -0.527; Pa2Se4 -0.471; As1Pa4Se3 -0.468; As1Pa4Se3 -0.467
+Fable,34,29,1,P1Pa4Se3 -0.528; P1Pa4Se3 -0.527; Pa2Se4 -0.471; As1Pa4Se3 -0.468; As1Pa4Se3 -0.467
+Qwen,27,26,0,Ac1Ga1Pt2 -0.579; Pa2Se4 -0.471; As1Pa4Se3 -0.468; As1Pa4Se3 -0.467; K1Pa1Se2 -0.464
+Astra,6,1,1,Br6Mo1 -0.340; Br10V2 -0.331; Br10Mn2 -0.328; Pa2Se6 -0.309; Cl6Co2 -0.306

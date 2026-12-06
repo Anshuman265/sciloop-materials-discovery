@@ -1,0 +1,74 @@
+# SciLoop experiment configuration.
+#
+# Every scientific constant below is copied from the code that produced the
+# completed Greedy experiment (notebook cell 9, plus cell 81 for Round 1
+# acquisition). Changing any value in [training], [normalization] or [budget]
+# breaks comparability with Greedy.
+
+[paths]
+root = "/workspace/ENM5310"                  # Modal volume working directory
+wbm_dir = "wbm_prepared"                     # embeddings.npy, offsets.npy, ids.npy
+mp_dir = "mp_prepared"                       # mp_embeddings.npy, offsets.npy, targets.npy, chemical_splits.npz
+pretrained_dir = "ensemble"                  # model_{0..4}.pt (bare state_dicts)
+oracle_csv = "wbm_oracle_labels.csv"
+seed_csv = "initial_labeled_seed.csv"
+initial_pool_csv = "initial_unlabeled_pool.csv"
+round1_selected = "round_01_{policy}_selected.csv"
+round1_revealed = "round_01_{policy}_revealed.csv"
+experiment_dir = "active_learning/{policy}"  # round_XX/ subdirectories live here
+
+[storage]
+drive_remote = "gdrive:ENM5310"              # rclone copy target (never sync)
+backup = true
+
+[budget]
+initial_seed = 200
+acquisition_size = 100
+n_rounds = 18
+oracle_budget = 2000                         # initial_seed + n_rounds * acquisition_size
+candidate_pool = 215488
+mp_structures = 154718
+stability_threshold = 0.1                    # eV/atom; hit = oracle_target <= threshold
+
+[model]
+input_dim = 128
+d_model = 128
+n_heads = 4
+n_layers = 2
+dropout = 0.1
+ensemble_size = 5
+
+[training]                                   # cell 9 constants
+batch_size = 64
+inference_batch_size = 512
+epochs = 5
+learning_rate = 5e-5
+weight_decay = 1e-4
+grad_clip = 1.0
+allow_tf32 = true
+
+[normalization]                              # chemical-split MP train statistics (verified in Phase 0)
+target_mean = 0.1740136593580246
+target_std = 0.45373836159706116
+
+[seeds]
+base_seed = 42                               # member seed = base_seed + 100 * round + member (cell 9)
+initial_seed_rng = 42                        # cell 80: default_rng(42) drew the 200 seed materials
+random_round1_rng = 43                       # cell 81: default_rng(43) drew Random Round 1
+random_round_rng = [43]                      # rounds >= 2: default_rng([43, round]) (approved Phase 0 decision)
+
+[policies.greedy]
+frozen = true                                # completed experiment; the runner refuses to touch it
+rule = "greedy"
+
+[policies.random]
+frozen = false
+rule = "random"
+
+[policies.uncertainty]
+frozen = false
+rule = "uncertainty"
+
+[policies.hybrid]
+frozen = false
+rule = "hybrid"

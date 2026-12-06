@@ -1,0 +1,1213 @@
+{
+  "random": {
+    "rounds": [
+      {
+        "round": 1,
+        "valid": true,
+        "hits": 60,
+        "mean_target": 0.11439593000000002,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46536874771118164,
+        "selection_rng": 43,
+        "member_seeds": [
+          142,
+          143,
+          144,
+          145,
+          146
+        ],
+        "started": "2026-12-02T21:48:42+0000",
+        "finished": "2026-12-02T21:54:53+0000"
+      },
+      {
+        "round": 2,
+        "valid": true,
+        "hits": 58,
+        "mean_target": 0.11805102000000003,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": [
+          43,
+          2
+        ],
+        "member_seeds": [
+          242,
+          243,
+          244,
+          245,
+          246
+        ],
+        "started": "2026-12-02T21:56:34+0000",
+        "finished": "2026-12-02T22:03:01+0000"
+      },
+      {
+        "round": 3,
+        "valid": true,
+        "hits": 53,
+        "mean_target": 0.11040458999999998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46588754653930664,
+        "selection_rng": [
+          43,
+          3
+        ],
+        "member_seeds": [
+          342,
+          343,
+          344,
+          345,
+          346
+        ],
+        "started": "2026-12-02T22:07:53+0000",
+        "finished": "2026-12-02T22:14:31+0000"
+      },
+      {
+        "round": 4,
+        "valid": true,
+        "hits": 51,
+        "mean_target": 0.14915967,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46585702896118164,
+        "selection_rng": [
+          43,
+          4
+        ],
+        "member_seeds": [
+          442,
+          443,
+          444,
+          445,
+          446
+        ],
+        "started": "2026-12-02T22:14:47+0000",
+        "finished": "2026-12-02T22:21:26+0000"
+      },
+      {
+        "round": 5,
+        "valid": true,
+        "hits": 52,
+        "mean_target": 0.13361773999999998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46549081802368164,
+        "selection_rng": [
+          43,
+          5
+        ],
+        "member_seeds": [
+          542,
+          543,
+          544,
+          545,
+          546
+        ],
+        "started": "2026-12-02T22:21:42+0000",
+        "finished": "2026-12-02T22:28:19+0000"
+      },
+      {
+        "round": 6,
+        "valid": true,
+        "hits": 52,
+        "mean_target": 0.12301582,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46518564224243164,
+        "selection_rng": [
+          43,
+          6
+        ],
+        "member_seeds": [
+          642,
+          643,
+          644,
+          645,
+          646
+        ],
+        "started": "2026-12-02T22:28:43+0000",
+        "finished": "2026-12-02T22:35:22+0000"
+      },
+      {
+        "round": 7,
+        "valid": true,
+        "hits": 55,
+        "mean_target": 0.11853375999999999,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46506357192993164,
+        "selection_rng": [
+          43,
+          7
+        ],
+        "member_seeds": [
+          742,
+          743,
+          744,
+          745,
+          746
+        ],
+        "started": "2026-12-02T22:35:43+0000",
+        "finished": "2026-12-02T22:42:21+0000"
+      },
+      {
+        "round": 8,
+        "valid": true,
+        "hits": 60,
+        "mean_target": 0.11996790000000003,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": [
+          43,
+          8
+        ],
+        "member_seeds": [
+          842,
+          843,
+          844,
+          845,
+          846
+        ],
+        "started": "2026-12-02T22:42:39+0000",
+        "finished": "2026-12-02T22:49:23+0000"
+      },
+      {
+        "round": 9,
+        "valid": true,
+        "hits": 53,
+        "mean_target": 0.11211974,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46610116958618164,
+        "selection_rng": [
+          43,
+          9
+        ],
+        "member_seeds": [
+          942,
+          943,
+          944,
+          945,
+          946
+        ],
+        "started": "2026-12-02T22:49:37+0000",
+        "finished": "2026-12-02T22:56:19+0000"
+      },
+      {
+        "round": 10,
+        "valid": true,
+        "hits": 54,
+        "mean_target": 0.10177398,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": [
+          43,
+          10
+        ],
+        "member_seeds": [
+          1042,
+          1043,
+          1044,
+          1045,
+          1046
+        ],
+        "started": "2026-12-02T22:56:38+0000",
+        "finished": "2026-12-02T23:03:20+0000"
+      },
+      {
+        "round": 11,
+        "valid": true,
+        "hits": 54,
+        "mean_target": 0.14177276,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": [
+          43,
+          11
+        ],
+        "member_seeds": [
+          1142,
+          1143,
+          1144,
+          1145,
+          1146
+        ],
+        "started": "2026-12-02T23:03:48+0000",
+        "finished": "2026-12-02T23:10:28+0000"
+      },
+      {
+        "round": 12,
+        "valid": true,
+        "hits": 54,
+        "mean_target": 0.13223443,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46512460708618164,
+        "selection_rng": [
+          43,
+          12
+        ],
+        "member_seeds": [
+          1242,
+          1243,
+          1244,
+          1245,
+          1246
+        ],
+        "started": "2026-12-02T23:10:43+0000",
+        "finished": "2026-12-02T23:17:29+0000"
+      },
+      {
+        "round": 13,
+        "valid": true,
+        "hits": 54,
+        "mean_target": 0.12116153999999998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46457529067993164,
+        "selection_rng": [
+          43,
+          13
+        ],
+        "member_seeds": [
+          1342,
+          1343,
+          1344,
+          1345,
+          1346
+        ],
+        "started": "2026-12-02T23:17:44+0000",
+        "finished": "2026-12-02T23:24:32+0000"
+      },
+      {
+        "round": 14,
+        "valid": true,
+        "hits": 51,
+        "mean_target": 0.1157587,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": [
+          43,
+          14
+        ],
+        "member_seeds": [
+          1442,
+          1443,
+          1444,
+          1445,
+          1446
+        ],
+        "started": "2026-12-02T23:24:50+0000",
+        "finished": "2026-12-02T23:31:37+0000"
+      },
+      {
+        "round": 15,
+        "valid": true,
+        "hits": 51,
+        "mean_target": 0.14116912999999998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46695566177368164,
+        "selection_rng": [
+          43,
+          15
+        ],
+        "member_seeds": [
+          1542,
+          1543,
+          1544,
+          1545,
+          1546
+        ],
+        "started": "2026-12-02T23:32:37+0000",
+        "finished": "2026-12-02T23:39:22+0000"
+      },
+      {
+        "round": 16,
+        "valid": true,
+        "hits": 55,
+        "mean_target": 0.12961241,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": [
+          43,
+          16
+        ],
+        "member_seeds": [
+          1642,
+          1643,
+          1644,
+          1645,
+          1646
+        ],
+        "started": "2026-12-02T23:39:38+0000",
+        "finished": "2026-12-02T23:46:22+0000"
+      },
+      {
+        "round": 17,
+        "valid": true,
+        "hits": 63,
+        "mean_target": 0.10903335,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": [
+          43,
+          17
+        ],
+        "member_seeds": [
+          1742,
+          1743,
+          1744,
+          1745,
+          1746
+        ],
+        "started": "2026-12-02T23:46:39+0000",
+        "finished": "2026-12-02T23:53:26+0000"
+      },
+      {
+        "round": 18,
+        "valid": true,
+        "hits": 50,
+        "mean_target": 0.14804101000000003,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": [
+          43,
+          18
+        ],
+        "member_seeds": [
+          1842,
+          1843,
+          1844,
+          1845,
+          1846
+        ],
+        "started": "2026-12-02T23:53:41+0000",
+        "finished": "2026-12-03T00:00:31+0000"
+      }
+    ],
+    "total_queried": 2000,
+    "oracle_log_entries": 18,
+    "hits_total": 980
+  },
+  "uncertainty": {
+    "rounds": [
+      {
+        "round": 1,
+        "valid": true,
+        "hits": 37,
+        "mean_target": 0.21117726000000003,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46536874771118164,
+        "selection_rng": null,
+        "member_seeds": [
+          142,
+          143,
+          144,
+          145,
+          146
+        ],
+        "started": "2026-12-03T00:34:28+0000",
+        "finished": "2026-12-03T00:40:42+0000"
+      },
+      {
+        "round": 2,
+        "valid": true,
+        "hits": 21,
+        "mean_target": 0.37661331,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": null,
+        "member_seeds": [
+          242,
+          243,
+          244,
+          245,
+          246
+        ],
+        "started": "2026-12-03T00:41:31+0000",
+        "finished": "2026-12-03T00:48:01+0000"
+      },
+      {
+        "round": 3,
+        "valid": true,
+        "hits": 20,
+        "mean_target": 0.46405447,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46588754653930664,
+        "selection_rng": null,
+        "member_seeds": [
+          342,
+          343,
+          344,
+          345,
+          346
+        ],
+        "started": "2026-12-03T00:50:45+0000",
+        "finished": "2026-12-03T00:57:18+0000"
+      },
+      {
+        "round": 4,
+        "valid": true,
+        "hits": 5,
+        "mean_target": 0.6047081300000001,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46585702896118164,
+        "selection_rng": null,
+        "member_seeds": [
+          442,
+          443,
+          444,
+          445,
+          446
+        ],
+        "started": "2026-12-03T00:57:47+0000",
+        "finished": "2026-12-03T01:04:13+0000"
+      },
+      {
+        "round": 5,
+        "valid": true,
+        "hits": 23,
+        "mean_target": 0.45870396,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46549081802368164,
+        "selection_rng": null,
+        "member_seeds": [
+          542,
+          543,
+          544,
+          545,
+          546
+        ],
+        "started": "2026-12-03T01:04:42+0000",
+        "finished": "2026-12-03T01:11:15+0000"
+      },
+      {
+        "round": 6,
+        "valid": true,
+        "hits": 11,
+        "mean_target": 0.52095367,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46518564224243164,
+        "selection_rng": null,
+        "member_seeds": [
+          642,
+          643,
+          644,
+          645,
+          646
+        ],
+        "started": "2026-12-03T01:13:43+0000",
+        "finished": "2026-12-03T01:20:09+0000"
+      },
+      {
+        "round": 7,
+        "valid": true,
+        "hits": 2,
+        "mean_target": 0.49030141000000005,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46506357192993164,
+        "selection_rng": null,
+        "member_seeds": [
+          742,
+          743,
+          744,
+          745,
+          746
+        ],
+        "started": "2026-12-03T01:22:49+0000",
+        "finished": "2026-12-03T01:29:09+0000"
+      },
+      {
+        "round": 8,
+        "valid": true,
+        "hits": 11,
+        "mean_target": 0.41464508,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": null,
+        "member_seeds": [
+          842,
+          843,
+          844,
+          845,
+          846
+        ],
+        "started": "2026-12-03T01:32:45+0000",
+        "finished": "2026-12-03T01:39:09+0000"
+      },
+      {
+        "round": 9,
+        "valid": true,
+        "hits": 15,
+        "mean_target": 0.43327435999999997,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46610116958618164,
+        "selection_rng": null,
+        "member_seeds": [
+          942,
+          943,
+          944,
+          945,
+          946
+        ],
+        "started": "2026-12-03T01:40:43+0000",
+        "finished": "2026-12-03T01:47:10+0000"
+      },
+      {
+        "round": 10,
+        "valid": true,
+        "hits": 17,
+        "mean_target": 0.37947587,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1042,
+          1043,
+          1044,
+          1045,
+          1046
+        ],
+        "started": "2026-12-03T01:55:46+0000",
+        "finished": "2026-12-03T02:02:09+0000"
+      },
+      {
+        "round": 11,
+        "valid": true,
+        "hits": 17,
+        "mean_target": 0.40354824,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": null,
+        "member_seeds": [
+          1142,
+          1143,
+          1144,
+          1145,
+          1146
+        ],
+        "started": "2026-12-03T02:03:43+0000",
+        "finished": "2026-12-03T02:10:05+0000"
+      },
+      {
+        "round": 12,
+        "valid": true,
+        "hits": 14,
+        "mean_target": 0.36789683000000006,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46512460708618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1242,
+          1243,
+          1244,
+          1245,
+          1246
+        ],
+        "started": "2026-12-03T02:10:49+0000",
+        "finished": "2026-12-03T02:17:05+0000"
+      },
+      {
+        "round": 13,
+        "valid": true,
+        "hits": 16,
+        "mean_target": 0.45129082,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46457529067993164,
+        "selection_rng": null,
+        "member_seeds": [
+          1342,
+          1343,
+          1344,
+          1345,
+          1346
+        ],
+        "started": "2026-12-03T02:17:50+0000",
+        "finished": "2026-12-03T02:24:10+0000"
+      },
+      {
+        "round": 14,
+        "valid": true,
+        "hits": 13,
+        "mean_target": 0.39715322999999997,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": null,
+        "member_seeds": [
+          1442,
+          1443,
+          1444,
+          1445,
+          1446
+        ],
+        "started": "2026-12-03T02:27:33+0000",
+        "finished": "2026-12-03T02:33:53+0000"
+      },
+      {
+        "round": 15,
+        "valid": true,
+        "hits": 9,
+        "mean_target": 0.38592166000000006,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46695566177368164,
+        "selection_rng": null,
+        "member_seeds": [
+          1542,
+          1543,
+          1544,
+          1545,
+          1546
+        ],
+        "started": "2026-12-03T02:43:50+0000",
+        "finished": "2026-12-03T02:50:12+0000"
+      },
+      {
+        "round": 16,
+        "valid": true,
+        "hits": 21,
+        "mean_target": 0.34884282000000005,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": null,
+        "member_seeds": [
+          1642,
+          1643,
+          1644,
+          1645,
+          1646
+        ],
+        "started": "2026-12-03T02:50:40+0000",
+        "finished": "2026-12-03T02:56:55+0000"
+      },
+      {
+        "round": 17,
+        "valid": true,
+        "hits": 10,
+        "mean_target": 0.38116752000000004,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1742,
+          1743,
+          1744,
+          1745,
+          1746
+        ],
+        "started": "2026-12-03T02:58:48+0000",
+        "finished": "2026-12-03T03:05:06+0000"
+      },
+      {
+        "round": 18,
+        "valid": true,
+        "hits": 23,
+        "mean_target": 0.35610934000000005,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": null,
+        "member_seeds": [
+          1842,
+          1843,
+          1844,
+          1845,
+          1846
+        ],
+        "started": "2026-12-03T03:05:50+0000",
+        "finished": "2026-12-03T03:12:11+0000"
+      }
+    ],
+    "total_queried": 2000,
+    "oracle_log_entries": 18,
+    "hits_total": 285
+  },
+  "hybrid": {
+    "rounds": [
+      {
+        "round": 1,
+        "valid": true,
+        "hits": 43,
+        "mean_target": 0.19783826999999998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46536874771118164,
+        "selection_rng": null,
+        "member_seeds": [
+          142,
+          143,
+          144,
+          145,
+          146
+        ],
+        "started": "2026-12-03T03:16:23+0000",
+        "finished": "2026-12-03T03:22:36+0000"
+      },
+      {
+        "round": 2,
+        "valid": true,
+        "hits": 31,
+        "mean_target": 0.18977998,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": null,
+        "member_seeds": [
+          242,
+          243,
+          244,
+          245,
+          246
+        ],
+        "started": "2026-12-03T03:23:44+0000",
+        "finished": "2026-12-03T03:30:15+0000"
+      },
+      {
+        "round": 3,
+        "valid": true,
+        "hits": 19,
+        "mean_target": 0.29834643000000005,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46588754653930664,
+        "selection_rng": null,
+        "member_seeds": [
+          342,
+          343,
+          344,
+          345,
+          346
+        ],
+        "started": "2026-12-03T03:31:49+0000",
+        "finished": "2026-12-03T03:38:28+0000"
+      },
+      {
+        "round": 4,
+        "valid": true,
+        "hits": 26,
+        "mean_target": 0.28552795,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46585702896118164,
+        "selection_rng": null,
+        "member_seeds": [
+          442,
+          443,
+          444,
+          445,
+          446
+        ],
+        "started": "2026-12-03T03:38:44+0000",
+        "finished": "2026-12-03T03:45:25+0000"
+      },
+      {
+        "round": 5,
+        "valid": true,
+        "hits": 28,
+        "mean_target": 0.25956403,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46549081802368164,
+        "selection_rng": null,
+        "member_seeds": [
+          542,
+          543,
+          544,
+          545,
+          546
+        ],
+        "started": "2026-12-03T03:45:49+0000",
+        "finished": "2026-12-03T03:52:26+0000"
+      },
+      {
+        "round": 6,
+        "valid": true,
+        "hits": 31,
+        "mean_target": 0.24816705,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46518564224243164,
+        "selection_rng": null,
+        "member_seeds": [
+          642,
+          643,
+          644,
+          645,
+          646
+        ],
+        "started": "2026-12-03T03:52:42+0000",
+        "finished": "2026-12-03T03:59:23+0000"
+      },
+      {
+        "round": 7,
+        "valid": true,
+        "hits": 32,
+        "mean_target": 0.19216513,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46506357192993164,
+        "selection_rng": null,
+        "member_seeds": [
+          742,
+          743,
+          744,
+          745,
+          746
+        ],
+        "started": "2026-12-03T03:59:37+0000",
+        "finished": "2026-12-03T04:06:14+0000"
+      },
+      {
+        "round": 8,
+        "valid": true,
+        "hits": 25,
+        "mean_target": 0.27512471,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": null,
+        "member_seeds": [
+          842,
+          843,
+          844,
+          845,
+          846
+        ],
+        "started": "2026-12-03T04:08:45+0000",
+        "finished": "2026-12-03T04:15:22+0000"
+      },
+      {
+        "round": 9,
+        "valid": true,
+        "hits": 19,
+        "mean_target": 0.39421498,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46610116958618164,
+        "selection_rng": null,
+        "member_seeds": [
+          942,
+          943,
+          944,
+          945,
+          946
+        ],
+        "started": "2026-12-03T04:15:37+0000",
+        "finished": "2026-12-03T04:22:15+0000"
+      },
+      {
+        "round": 10,
+        "valid": true,
+        "hits": 26,
+        "mean_target": 0.2642026,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1042,
+          1043,
+          1044,
+          1045,
+          1046
+        ],
+        "started": "2026-12-03T04:22:46+0000",
+        "finished": "2026-12-03T04:29:32+0000"
+      },
+      {
+        "round": 11,
+        "valid": true,
+        "hits": 22,
+        "mean_target": 0.25294977,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46494150161743164,
+        "selection_rng": null,
+        "member_seeds": [
+          1142,
+          1143,
+          1144,
+          1145,
+          1146
+        ],
+        "started": "2026-12-03T04:29:48+0000",
+        "finished": "2026-12-03T04:36:27+0000"
+      },
+      {
+        "round": 12,
+        "valid": true,
+        "hits": 26,
+        "mean_target": 0.25912145,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46512460708618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1242,
+          1243,
+          1244,
+          1245,
+          1246
+        ],
+        "started": "2026-12-03T04:36:41+0000",
+        "finished": "2026-12-03T04:43:19+0000"
+      },
+      {
+        "round": 13,
+        "valid": true,
+        "hits": 23,
+        "mean_target": 0.32361801999999995,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46457529067993164,
+        "selection_rng": null,
+        "member_seeds": [
+          1342,
+          1343,
+          1344,
+          1345,
+          1346
+        ],
+        "started": "2026-12-03T04:43:37+0000",
+        "finished": "2026-12-03T04:50:17+0000"
+      },
+      {
+        "round": 14,
+        "valid": true,
+        "hits": 27,
+        "mean_target": 0.28474160000000004,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46579599380493164,
+        "selection_rng": null,
+        "member_seeds": [
+          1442,
+          1443,
+          1444,
+          1445,
+          1446
+        ],
+        "started": "2026-12-03T04:50:39+0000",
+        "finished": "2026-12-03T04:57:19+0000"
+      },
+      {
+        "round": 15,
+        "valid": true,
+        "hits": 26,
+        "mean_target": 0.31452507999999996,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46695566177368164,
+        "selection_rng": null,
+        "member_seeds": [
+          1542,
+          1543,
+          1544,
+          1545,
+          1546
+        ],
+        "started": "2026-12-03T04:57:38+0000",
+        "finished": "2026-12-03T05:04:20+0000"
+      },
+      {
+        "round": 16,
+        "valid": true,
+        "hits": 21,
+        "mean_target": 0.28348289000000004,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": null,
+        "member_seeds": [
+          1642,
+          1643,
+          1644,
+          1645,
+          1646
+        ],
+        "started": "2026-12-03T05:04:39+0000",
+        "finished": "2026-12-03T05:11:19+0000"
+      },
+      {
+        "round": 17,
+        "valid": true,
+        "hits": 26,
+        "mean_target": 0.2569127499999999,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46561288833618164,
+        "selection_rng": null,
+        "member_seeds": [
+          1742,
+          1743,
+          1744,
+          1745,
+          1746
+        ],
+        "started": "2026-12-03T05:11:39+0000",
+        "finished": "2026-12-03T05:18:18+0000"
+      },
+      {
+        "round": 18,
+        "valid": true,
+        "hits": 18,
+        "mean_target": 0.28503203000000005,
+        "new_unique": true,
+        "oracle_log_matches": true,
+        "drive_check_ok": true,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_peak_GiB": 0.46573495864868164,
+        "selection_rng": null,
+        "member_seeds": [
+          1842,
+          1843,
+          1844,
+          1845,
+          1846
+        ],
+        "started": "2026-12-03T05:18:40+0000",
+        "finished": "2026-12-03T05:25:20+0000"
+      }
+    ],
+    "total_queried": 2000,
+    "oracle_log_entries": 18,
+    "hits_total": 469
+  },
+  "overlap_between_policies": {
+    "random&uncertainty": 17,
+    "random&hybrid": 21,
+    "uncertainty&hybrid": 632
+  }
+}

@@ -1,0 +1,6 @@
+round,api_calls,input_tokens,cached_input_tokens,output_tokens,thinking_tokens,api_usd,api_usd_reported,campaign_api_usd_through_round,api_seconds,served_models,served_providers,round_wall_minutes,train_seconds,gpu
+1,2,6416,21760,7412,5279,0.064947,0.064947,0.064947,116.1,qwen/qwen4-max,Alibaba,8.58,362.9,NVIDIA A100-SXM4-40GB
+2,1,11883,3072,4726,4594,0.056995,0.056995,0.121942,94.64,qwen/qwen4-max,Alibaba,8.6,362.6,NVIDIA A100-SXM4-40GB
+3,2,19003,19968,12909,25120,0.191076,0.191076,0.313018,324.25,qwen/qwen4-max,Alibaba,12.42,359.0,NVIDIA A100-SXM4-40GB
+4,1,16468,3072,6093,7246,0.08071,0.08071,0.393728,118.62,qwen/qwen4-max,Alibaba,8.83,351.5,NVIDIA A100-SXM4-40GB
+5,1,22259,0,5718,4378,0.074879,0.074879,0.468607,80.58,qwen/qwen4-max,Alibaba,8.58,373.7,NVIDIA A100-SXM4-40GB

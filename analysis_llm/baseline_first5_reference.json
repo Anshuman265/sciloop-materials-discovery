@@ -1,0 +1,48 @@
+{
+ "description": "Frozen baselines restricted to their first 5 rounds (B = 700 oracle evaluations incl. 200 seed). Reference for the 5-round LLM campaign; 18-round results not used.",
+ "n_rounds": 5,
+ "acquisition_size": 100,
+ "initial_seed": 200,
+ "threshold_ev_per_atom": 0.1,
+ "hits_at_B700": {
+  "greedy": 482,
+  "random": 274,
+  "uncertainty": 106,
+  "hybrid": 147
+ },
+ "cum_hits_by_B": {
+  "greedy": {
+   "300": 92,
+   "400": 188,
+   "500": 287,
+   "600": 385,
+   "700": 482
+  },
+  "random": {
+   "300": 60,
+   "400": 118,
+   "500": 171,
+   "600": 222,
+   "700": 274
+  },
+  "uncertainty": {
+   "300": 37,
+   "400": 58,
+   "500": 78,
+   "600": 83,
+   "700": 106
+  },
+  "hybrid": {
+   "300": 43,
+   "400": 74,
+   "500": 93,
+   "600": 119,
+   "700": 147
+  }
+ },
+ "inputs_sha256": {
+  "round_metrics_discovery.csv": "dde6285afa4e2339367714e12c78ac2523b76dcd36c6dec747b9e00fed8e5126",
+  "trajectories.csv": "253a7d47aeb134727dea32cb29407aea0b58cf5805191861e1cbf4a320a4104c"
+ },
+ "output_csv_sha256": "11124aa7e9d1ec06463e6bdf9821a6bb8bb7557be866b21ace40d8aff7fc1037"
+}

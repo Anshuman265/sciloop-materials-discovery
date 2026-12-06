@@ -1,0 +1,6 @@
+round,overlap_own_greedy_top100,overlap_frozen_greedy_first5_picks,mean_mu_picks_FORECAST,mean_mu_own_greedy_top100_FORECAST,overflow_picks,n_hypotheses,planning_calls,revision_calls,selection_preview_used,plan_status
+1,30,40,0.016027495689,-0.009375265193,0,7,1,0,False,accepted
+2,15,41,-0.006860019895000001,-0.012149266439999999,0,7,1,0,False,accepted
+3,26,30,-0.009729322403,-0.015441007819999998,0,7,1,0,False,accepted
+4,33,9,-0.016487027172999998,-0.023208549520000003,0,7,1,0,False,accepted
+5,40,0,-0.026359323659999996,-0.038219399769999995,0,6,1,0,False,accepted

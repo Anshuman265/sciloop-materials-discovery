@@ -1,0 +1,314 @@
+{
+  "manifest_version": 1,
+  "status": "PREPARED - NOT LAUNCHED (awaiting approval)",
+  "prepared": "2026-12-02",
+  "config": {
+    "path": "configs/sciloop.toml",
+    "sha256": "4952b1f662e4e6fd1819394b7f618a18ac5419562833ae8d78413a33a57f5edf"
+  },
+  "policies": {
+    "random": {
+      "rule": "random",
+      "output_dir": "/workspace/ENM5310/active_learning/random",
+      "drive_backup": "gdrive:ENM5310/active_learning/random",
+      "round1_import": [
+        "round_01_random_selected.csv",
+        "round_01_random_revealed.csv"
+      ],
+      "selection_rng": {
+        "round_1": "np.random.default_rng(43)",
+        "rounds_2_18": "np.random.default_rng([43, round])"
+      }
+    },
+    "uncertainty": {
+      "rule": "uncertainty",
+      "output_dir": "/workspace/ENM5310/active_learning/uncertainty",
+      "drive_backup": "gdrive:ENM5310/active_learning/uncertainty",
+      "round1_import": [
+        "round_01_uncertainty_selected.csv",
+        "round_01_uncertainty_revealed.csv"
+      ],
+      "selection_rng": null
+    },
+    "hybrid": {
+      "rule": "hybrid",
+      "output_dir": "/workspace/ENM5310/active_learning/hybrid",
+      "drive_backup": "gdrive:ENM5310/active_learning/hybrid",
+      "round1_import": [
+        "round_01_hybrid_selected.csv",
+        "round_01_hybrid_revealed.csv"
+      ],
+      "selection_rng": null
+    }
+  },
+  "shared_settings": {
+    "budget": {
+      "initial_seed": 200,
+      "acquisition_size": 100,
+      "n_rounds": 18,
+      "oracle_budget": 2000,
+      "candidate_pool": 215488,
+      "mp_structures": 154718,
+      "stability_threshold": 0.1
+    },
+    "initial_seed_file": "initial_labeled_seed.csv",
+    "pretrained_ensemble": "/workspace/ENM5310/ensemble",
+    "normalization": {
+      "target_mean": 0.1740136593580246,
+      "target_std": 0.45373836159706116
+    },
+    "training": {
+      "batch_size": 64,
+      "inference_batch_size": 512,
+      "epochs": 5,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.0001,
+      "grad_clip": 1.0,
+      "allow_tf32": true
+    },
+    "model": {
+      "input_dim": 128,
+      "d_model": 128,
+      "n_heads": 4,
+      "n_layers": 2,
+      "dropout": 0.1,
+      "ensemble_size": 5
+    },
+    "member_seed": "42 + 100*round + member (cell 9)",
+    "seeds": {
+      "base_seed": 42,
+      "initial_seed_rng": 42,
+      "random_round1_rng": 43,
+      "random_round_rng": [
+        43
+      ]
+    }
+  },
+  "oracle": {
+    "file": "wbm_oracle_labels.csv",
+    "column": "oracle_target",
+    "source_column": "e_above_hull_mp2020_corrected_ppd_mp",
+    "provenance": "notebook cell 79 renames this WBM column to oracle_target for the 215,488 unique-prototype candidates; cell 12 audit vs Matbench Discovery Figshare file 64706751: 215,488 matched, max abs diff 0.0",
+    "note": "existing labels looked up from the WBM dataset; no new DFT calculations are performed"
+  },
+  "frozen": {
+    "greedy": "/workspace/ENM5310/active_learning/greedy"
+  },
+  "environment": {
+    "image": "modal_enm5310.py definition (cached Greedy image) + sciloop + configs",
+    "python": "3.12.16",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "rclone": "v1.60.1-DEV",
+    "gpu_request": "A100-40GB",
+    "gpus_accepted": [
+      "NVIDIA A100-SXM4-40GB",
+      "NVIDIA A100-SXM4-80GB"
+    ],
+    "tf32": true,
+    "cpu_cores": 8,
+    "memory_GiB": 32,
+    "timeout_h": 24,
+    "retries": 3
+  },
+  "safeguards": [
+    "experiment refuses without --confirm",
+    "config sha256 and all input sha256 verified against this manifest in the container",
+    "modal.Dict lock: one running container per policy across launches",
+    "greedy is frozen in config; runner refuses it",
+    "completed rounds never rewritten; next-round dir must not exist; rounds contiguous",
+    "config snapshot per experiment; changed config refused",
+    "selection saved before reveal; append-only oracle log with sha256; duplicates refused",
+    "volume commit after selection, every member, round_complete, backup",
+    "validate_round before round_complete.json (written last)",
+    "rclone copy --immutable then rclone check --one-way; interrupted backups retried on rerun; never sync",
+    "per round: gpu name, peak GPU memory, torch/CUDA versions, member seeds, timings"
+  ],
+  "inputs": {
+    "wbm_oracle_labels.csv": {
+      "size": 4487671,
+      "sha256": "4a09fb0fd8c0e0a2e3c9f3e373d03bfa6e980f5d51e1219e0efbb8476633e833"
+    },
+    "initial_labeled_seed.csv": {
+      "size": 4189,
+      "sha256": "8542d940619612e03355318a03bfbe5af60789c6288dcc53c485c017860f2554"
+    },
+    "initial_unlabeled_pool.csv": {
+      "size": 7525740,
+      "sha256": "bca841280490855fe3876a2551554523ce52cb85f3a16daa5cd97268c0b94283"
+    },
+    "round_01_random_selected.csv": {
+      "size": 4456,
+      "sha256": "e01a280f967dae07b173c0e17ccd70ba5a6c65257f68f0f45df896d99e6a194b"
+    },
+    "round_01_random_revealed.csv": {
+      "size": 2117,
+      "sha256": "1308d859f567def664a6421bbcb6965ab03cd83382d75b0928192ff381320669"
+    },
+    "round_01_uncertainty_selected.csv": {
+      "size": 4709,
+      "sha256": "59f8d3ce6e987d5b961a6ad05e38c377d24da8fc09569060980dd521e0a33a01"
+    },
+    "round_01_uncertainty_revealed.csv": {
+      "size": 2097,
+      "sha256": "9e87d9268d967b511ec4bf1e5f26b19c4a33eefcc3ef04b5999c905a038a70a0"
+    },
+    "round_01_hybrid_selected.csv": {
+      "size": 4246,
+      "sha256": "f804eae0b4aa5a6450c95125b425bc1834927c6fa29e8526d50e50eb4387a80a"
+    },
+    "round_01_hybrid_revealed.csv": {
+      "size": 2096,
+      "sha256": "330be16010d94a5bdd93df2eb943192bed5bd80e636cbdc4d8d5c1bfcebf06f9"
+    },
+    "ensemble/model_0.pt": {
+      "size": 1204995,
+      "sha256": "f0ef296ce7238556414b3a79cc248556c5080b57203a09c30aaf520cf61aa17a"
+    },
+    "ensemble/model_1.pt": {
+      "size": 1204995,
+      "sha256": "a72ff33961f4efa7c927f6a2da84210a3888af7650ba42d07120a659c41a1e78"
+    },
+    "ensemble/model_2.pt": {
+      "size": 1204995,
+      "sha256": "bebe1a9b4135ea985de592d9e24f9b8cd4d4d26dc7cdd6721ea6d6a8daec19b2"
+    },
+    "ensemble/model_3.pt": {
+      "size": 1204995,
+      "sha256": "01083ab71a7dcb26fe3b7a5a4c1f17a6effb7e77a37d692f1814e29afdb60f28"
+    },
+    "ensemble/model_4.pt": {
+      "size": 1204995,
+      "sha256": "76bb51f855e68451724f69f36d8ed0005879c056ae871487fbb3267e23f3c332"
+    },
+    "wbm_prepared/embeddings.npy": {
+      "size": 861920896,
+      "sha256": "a18bc107d12f2f099aa5ccfda2d973fadbc4dcda9829962fb1af8d0bad7ecff1"
+    },
+    "wbm_prepared/offsets.npy": {
+      "size": 1724040,
+      "sha256": "d169c4d297242ad6ef37d211150772f3753b116991780f7ca10438574c54e95d"
+    },
+    "wbm_prepared/ids.npy": {
+      "size": 17239168,
+      "sha256": "77cae34e710b0156ca05fc8d981bce362172b4e77c78399a2afbe3d2d8ff8502"
+    },
+    "mp_prepared/mp_embeddings.npy": {
+      "size": 2490479232,
+      "sha256": "807b2845d069a106e57b7c6580f545c810a2972f52f2ce461a760ccd1017b5b5"
+    },
+    "mp_prepared/offsets.npy": {
+      "size": 1237880,
+      "sha256": "2ad70690aec2a2a3fdba2cefd63383f1204a3484e8661975f75813f116b0de60"
+    },
+    "mp_prepared/targets.npy": {
+      "size": 619000,
+      "sha256": "1e980b52c12d9e1d0bf219f86acad073a4a24c630eafcb2675cfb4cbc5069050"
+    },
+    "mp_prepared/chemical_splits.npz": {
+      "size": 1238462,
+      "sha256": "07c95f4eb7bf4a3a1a975c68613b530c201dd5a0827cd167c03f409ef381b935"
+    }
+  },
+  "preflight_state": {
+    "greedy": {
+      "exists": true,
+      "entries": [
+        "round_01",
+        "round_02",
+        "round_02_corrected",
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ],
+      "complete_rounds": [
+        "round_03",
+        "round_04",
+        "round_05",
+        "round_06",
+        "round_07",
+        "round_08",
+        "round_09",
+        "round_10",
+        "round_11",
+        "round_12",
+        "round_13",
+        "round_14",
+        "round_15",
+        "round_16",
+        "round_17",
+        "round_18"
+      ]
+    },
+    "random": {
+      "exists": false,
+      "entries": [],
+      "complete_rounds": []
+    },
+    "uncertainty": {
+      "exists": false,
+      "entries": [],
+      "complete_rounds": []
+    },
+    "hybrid": {
+      "exists": false,
+      "entries": [],
+      "complete_rounds": []
+    }
+  },
+  "estimates": {
+    "per_round_seconds": {
+      "training_5_members_x_5_epochs": 428.0,
+      "inference_215k_pool": 30,
+      "validate_io": 15,
+      "drive_backup_copy_check": 80,
+      "total": 553.0
+    },
+    "measured_basis": "Phase 2 on A100-SXM4-40GB: 17.1 s/epoch/member, 22-32 s full-pool inference; Greedy history 6-7 min/round without backup",
+    "gpu_hours_per_policy": {
+      "low": 2.4,
+      "central": 2.79,
+      "high": 3.15
+    },
+    "gpu_hours_total": {
+      "low": 7.2,
+      "central": 8.4,
+      "high": 9.4
+    },
+    "rate_usd_per_hour": {
+      "A100-40GB+8cores+32GiB": 2.822,
+      "A100-80GB+8cores+32GiB": 3.322
+    },
+    "pricing_source": "modal.com/pricing, read 2026-12-02",
+    "cost_usd_total": {
+      "low_all_40GB": 20.32,
+      "central_all_40GB": 23.62,
+      "high_all_80GB": 31.4
+    },
+    "wall_clock_hours": {
+      "parallel_3_launches": 2.8,
+      "sequential": 8.4
+    }
+  },
+  "launch_commands": [
+    "modal run --detach modal_sciloop.py::experiment --policy random --confirm",
+    "modal run --detach modal_sciloop.py::experiment --policy uncertainty --confirm",
+    "modal run --detach modal_sciloop.py::experiment --policy hybrid --confirm"
+  ]
+}
