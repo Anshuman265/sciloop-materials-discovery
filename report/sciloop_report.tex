@@ -1,0 +1,527 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\emergencystretch=2em
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\graphicspath{{../analysis_llm/final/figures/}{../analysis/figures/}{figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\Ehull}{E_{\mathrm{hull}}}
+\newcommand{\evpa}{eV/atom}
+
+\title{\textbf{SciLoop: Attention-Based Surrogates and LLM Hypothesis Planning\\for Closed-Loop Discovery of Stable Crystals}}
+\author{Anshuman Verma\\[2pt]\small ENM 5310: AI for Science --- Final Project\\[2pt]
+\small Code: \url{https://github.com/Anshuman265/sciloop-materials-discovery}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Screening hypothetical inorganic crystals for thermodynamic stability is limited by the cost of density
+functional theory (DFT). We study a closed active-learning loop on the WBM benchmark (215{,}488 candidates with
+stored DFT labels) and ask two questions. (Q1) \emph{Does self-attention over frozen MACE-MP-0 per-atom
+embeddings produce a better stability surrogate, and a better acquisition ranking, than permutation-invariant
+pooling, and is its ensemble uncertainty useful for choosing experiments?} (Q2) \emph{Can a large language
+model (LLM) that proposes explicit, testable hypotheses --- while deterministic code selects the materials ---
+match or beat greedy acquisition under a matched evaluation budget?} For Q1 we train a set Transformer on
+106{,}957 Materials Project structures and ablate attention with a mean-pool MLP and an attention-free variant
+of the same network over five seeds. The Transformer halves the MLP's in-distribution error (0.039 vs.\ 0.078
+\evpa) and raises top-500 precision on the out-of-distribution WBM pool from 0.74 to 0.91; removing attention
+alone loses almost all of that ranking gain. Its error still triples under the Materials Project
+$\rightarrow$ WBM shift, and its deep-ensemble
+uncertainty is badly over-confident (about 40\% of errors inside $2\sigma$) and acts as a proxy for
+``predicted unstable'': uncertainty sampling finds fewer stable crystals than random sampling (15.8\% vs
+54.4\% over 1{,}800 acquisitions). For Q2 we compare four LLM controllers against greedy, random, uncertainty
+and hybrid acquisition over five rounds of 100 acquisitions. The best LLM controller found 486/500 hits
+($\Ehull \le 0.1$ \evpa) against 482 for greedy (Fisher $p = 0.59$): LLM planning changed \emph{which}
+materials were selected but not measurably \emph{how many} were stable. We report where each component fails
+and why.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+
+Generative models and substitution enumerations now propose far more candidate crystals than can be checked
+with DFT \cite{merchant2023gnome}. The practical question is which few hundred candidates to evaluate next.
+Active learning \cite{settles2009active,lookman2019active} answers this with a cheap surrogate model, an
+acquisition rule and a fixed budget of expensive evaluations. Two choices dominate such a loop: the surrogate's
+architecture and uncertainty estimate, and the acquisition policy that turns predictions into experiments.
+
+This project studies both, on one testbed, with matched budgets and explicit leakage controls.
+
+\paragraph{Method.} The core method is a \textbf{Transformer over sets of atoms}
+\cite{vaswani2017attention,lee2019settransformer}: each crystal is a set of frozen per-atom MACE-MP-0
+embeddings \cite{batatia2023mace}, self-attention mixes information between atoms, and masked mean pooling
+produces a permutation-invariant prediction of energy above the convex hull. A five-member deep ensemble
+\cite{lakshminarayanan2017ensembles} supplies a predictive mean $\mu$ and spread $\sigma$. On top of this
+surrogate we build an \textbf{LLM hypothesis planner}: each round, an LLM reads a label-free summary of the
+candidate pool and proposes hypotheses (a filter, a ranking, a quota, a forecast and a pre-registered success
+criterion). Deterministic code converts those hypotheses into exactly 100 acquisitions.
+
+\paragraph{Questions.}
+\begin{enumerate}[label=\textbf{Q\arabic*}]
+\item Does self-attention improve the surrogate over permutation-invariant pooling, both in distribution and
+for ranking out-of-distribution candidates, by more than seed-to-seed variation? Is the ensemble's $\sigma$
+informative for acquisition?
+\item Under a matched budget of 700 oracle evaluations, does a hypothesis-driven LLM controller find more
+stable or metastable crystals than greedy acquisition on the same surrogate?
+\end{enumerate}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A five-seed ablation isolating self-attention (Transformer vs.\ attention-free Transformer vs.\ mean-pool
+MLP) on a chemical-system split, with out-of-distribution evaluation on the full WBM pool (\S\ref{sec:ablation}).
+\item An analysis of why ensemble uncertainty fails as an acquisition signal on this task (\S\ref{sec:uq}).
+\item A controlled comparison of four LLM controllers with four classical acquisition rules, a same-state replay
+that measures LLM sampling variability, and a failure analysis of LLM planning (\S\ref{sec:llm}).
+\end{itemize}
+
+We report negative and null results as such. No new DFT calculations were performed: every ``oracle'' value
+is a stored DFT label.
+
+% =====================================================================================================
+\section{Background and problem statement}
+
+\subsection{Thermodynamic stability and the convex hull}
+For a compound with formation energy per atom $E_f$, the energy above the convex hull $\Ehull \ge 0$ measures
+the decomposition energy into the most stable combination of competing phases; $\Ehull = 0$ means the
+compound lies on the hull. A material with $\Ehull$ within about $0.1$ \evpa{} of the hull is commonly treated
+as potentially synthesizable (metastable). Hull energies are always relative to a \emph{reference set} of
+competing phases; here, the Materials Project (MP) \cite{jain2013mp} with MP2020 energy corrections
+\cite{wang2021mp2020}. A sparse reference set can place a compound artificially far below the hull (negative
+values), which matters in \S\ref{sec:failures}.
+
+\subsection{Problem formulation}
+Let $\mathcal{P}$ be a finite pool of candidate crystals with unknown labels $y_i = \Ehull(i)$, revealed only by
+an expensive oracle. A shared random seed set $\mathcal{S}$ ($|\mathcal{S}|=200$) is labelled at the start. In
+each round $r = 1,\dots,R$ a policy selects a batch $\mathcal{A}_r \subset \mathcal{P}\setminus(\mathcal{S}
+\cup \mathcal{A}_{<r})$ of size $b = 100$; labels are revealed \emph{after} selection and the surrogate is
+updated. The objective is the number of \emph{hits},
+\begin{equation}
+H = \sum_{r=1}^{R}\sum_{i\in\mathcal{A}_r} \mathbb{1}\left[y_i \le \tau\right], \qquad \tau = 0.1~\text{\evpa},
+\end{equation}
+under a budget $B = |\mathcal{S}| + Rb$. Hits include metastable materials; we report the stricter counts
+$y \le 0.05$ and $y \le 0$ separately. Two horizons are used: $R = 18$ ($B = 2{,}000$) for the classical
+baselines, and $R = 5$ ($B = 700$) for the LLM comparison, where the baselines are truncated at round 5.
+
+\subsection{Why a set Transformer}
+A crystal's per-atom descriptors form an unordered set of variable size. Any predictor must be invariant to
+atom ordering. Deep Sets \cite{zaheer2017deepsets} achieve this with $\rho\big(\tfrac{1}{n}\sum_i
+\phi(x_i)\big)$, which cannot model interactions between atoms after the embedding. Self-attention is
+permutation-\emph{equivariant}, so stacking attention layers before a symmetric pooling keeps invariance while
+letting each atom's representation depend on the others \cite{lee2019settransformer}. Because MACE embeddings
+already encode local environments, a key question (Q1) is whether this extra mixing still helps.
+
+\subsection{LLMs as scientific planners}
+LLM agents have been used to plan and execute chemistry experiments with tools
+\cite{boiko2023coscientist,bran2024chemcrow}. A recurring risk is that the LLM's contribution is hard to
+separate from the tools and data it is given. We therefore constrain the LLM to propose \emph{hypotheses} in
+a small domain-specific language and leave all material selection to deterministic, auditable code.
+
+% =====================================================================================================
+\section{Data, representation and surrogate}\label{sec:method}
+
+\subsection{Data and oracle}
+\begin{itemize}
+\item \textbf{Candidate pool:} WBM \cite{wang2021wbm}, 215{,}488 hypothetical crystals; 215{,}288 after
+removing the shared seed. Base rates: 53.7\% at $\Ehull \le 0.1$, 36.1\% at $\le 0.05$, 15.3\% at $\le 0$.
+\item \textbf{Oracle:} the stored WBM DFT label \texttt{e\_above\_hull\_mp2020\_corrected\_ppd\_mp}, i.e.\
+relative to the MP hull. It matches the Matbench Discovery release \cite{riebesell2025matbench} for all
+215{,}488 IDs. Labels are revealed through an append-only log and only after the batch is written to disk.
+\item \textbf{Training data:} MP, 154{,}718 structures with a chemical-system split (no chemical system appears
+in two splits): 106{,}957 train, 15{,}526 validation, 32{,}232 test. MP trains the surrogate; it is not the
+oracle.
+\item \textbf{Seed:} 200 pool materials drawn with \texttt{default\_rng(42)} and shared by every policy (103
+are hits).
+\end{itemize}
+
+\subsection{Representation}
+Each structure is represented by its per-atom 128-dimensional MACE-MP-0 descriptors
+\cite{batatia2023mace}, $X = \{x_1,\dots,x_n\}$, $x_i \in \mathbb{R}^{128}$, computed once for WBM and MP. MACE
+is never fine-tuned. Padding with a boolean mask $m \in \{0,1\}^{n_{\max}}$ allows batching structures of
+different sizes.
+
+\subsection{AtomTransformer}
+\begin{align}
+h_i^{(0)} &= W_{\mathrm{in}} x_i + b_{\mathrm{in}}, \qquad W_{\mathrm{in}} \in \mathbb{R}^{128\times128},\\
+h^{(\ell)} &= \mathrm{EncoderLayer}^{(\ell)}\big(h^{(\ell-1)};\, m\big), \qquad \ell = 1,2,\\
+\bar h &= \frac{\sum_i m_i\, h_i^{(2)}}{\max(1,\sum_i m_i)}, \qquad
+\hat y = \mathrm{MLP}_{\mathrm{head}}(\bar h).
+\end{align}
+Each encoder layer is a post-norm Transformer block \cite{vaswani2017attention}: multi-head self-attention
+with 4 heads of dimension 32,
+\begin{equation}
+\mathrm{Attn}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V,\qquad M_{ij} = -\infty
+\text{ if } m_j = 0,
+\end{equation}
+followed by a feed-forward network ($128 \to 256 \to 128$, GELU), residual connections, layer normalisation and
+dropout 0.1. The key-padding mask $M$ prevents padded positions from receiving attention. The head is
+LayerNorm $\to$ Linear(128,128) $\to$ GELU $\to$ Dropout $\to$ Linear(128,1). The model has 298{,}369
+parameters.
+
+\paragraph{Invariance.} Self-attention without positional encodings is permutation-equivariant, and masked
+mean pooling is permutation-invariant and independent of padding, so $\hat y$ does not depend on atom order
+or batch padding. Mean (rather than sum) pooling makes the prediction intensive, matching the per-atom target.
+
+\paragraph{Objective.} Targets are standardised with the MP training statistics ($\bar y = 0.174$,
+$s_y = 0.454$ \evpa) and the model minimises
+\begin{equation}
+\mathcal{L}(\theta) = \frac{1}{N}\sum_{k=1}^{N}\left(f_\theta(X_k) - \frac{y_k - \bar y}{s_y}\right)^2
+\end{equation}
+with AdamW \cite{loshchilov2019adamw} (learning rate $3\times10^{-4}$, weight decay $10^{-4}$), gradient-norm
+clipping at 1.0, batch size 64, up to 50 epochs and early stopping (patience 7) on validation MAE.
+
+\paragraph{Design choices.} We use MSE rather than MAE because large hull energies are informative about
+unstable chemistry and we want them penalised, at the cost of sensitivity to the heavy tail
+(\S\ref{sec:failures}). The model is deliberately small (two layers, $d = 128$): the MACE descriptors already
+carry local chemistry, and a small model makes a five-member ensemble cheap enough to retrain every round.
+
+\subsection{Deep ensemble and uncertainty}
+Five members are trained from different seeds (42, 123, 456, 789, 2026), which change the initialisation,
+dropout masks and data order. For a candidate,
+\begin{equation}
+\mu = \frac{1}{5}\sum_{j=1}^{5}\hat y_j, \qquad \sigma = \sqrt{\frac{1}{5}\sum_{j=1}^{5}(\hat y_j - \mu)^2}.
+\end{equation}
+$\sigma$ captures disagreement between members (epistemic uncertainty) only; there is no aleatoric head.
+
+\paragraph{Fine-tuning in the loop.} After each round's labels are revealed, every member is fine-tuned from
+its previous checkpoint for 5 epochs (AdamW, learning rate $5\times10^{-5}$) on all MP training structures
+plus every revealed WBM label, keeping the epoch with the best MP-validation MAE. Member seeds are
+$42 + 100r + j$, so each round is reproducible. One round takes about 6 minutes on an A100.
+
+% =====================================================================================================
+\section{Acquisition policies}\label{sec:policies}
+
+\subsection{Classical baselines}
+\begin{itemize}
+\item \textbf{Greedy:} the 100 candidates with lowest $\mu$ (pure exploitation).
+\item \textbf{Random:} uniform sampling (\texttt{default\_rng(43)}); measures the base rate.
+\item \textbf{Uncertainty:} the 100 candidates with largest $\sigma$ (pure exploration).
+\item \textbf{Hybrid:} lowest $z(\mu) - z(\sigma)$, with $z$ standardised over the current pool; an
+optimistic, LCB-like trade-off.
+\item \textbf{Static screen} (ablation of the loop): the pretrained ensemble's top-$k$ by $\mu$, with no
+retraining; also ranked by $\mu \pm \sigma$.
+\end{itemize}
+
+\subsection{LLM hypothesis controller}
+Figure~\ref{fig:arch} shows one round.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{final00_architecture.pdf}
+\caption{One SciLoop round. Blue: deterministic code and ML. Orange: the only LLM decision. Grey: stored DFT
+labels. The LLM decides \emph{what to test}; seeded code decides \emph{which materials}; labels are looked up
+only after the selection is written.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Scientific state.} Each round the controller builds a label-free JSON state (schema 1.1): budget and
+history; a ledger of earlier hypotheses and their verdicts; surrogate quality on revealed materials (residual
+statistics); and tables of elements, element pairs, prototypes and chemical systems with candidate counts,
+predicted-stable counts, median $\mu$ and $\sigma$ and revealed residuals. Schema 1.1 adds
+\emph{family-depletion feedback}: every earlier hypothesis is re-applied to the current pool, reporting how
+many candidates remain and how the next batch's median $\mu$ compares with the earlier picks. Unrevealed labels
+never enter the state; a canary audit rebuilds each state with an altered unrevealed label and requires a
+byte-identical result.
+
+\paragraph{Hypotheses.} The LLM returns strict JSON with 2--7 hypotheses. Each has a type (exploit a family, replicate a success, explore an unqueried region, probe a surrogate
+weakness, or resolve uncertainty), a claim, a filter in a small DSL (for
+example \texttt{contains\_all[F] AND NOT contains\_any[Rh,Hf]}, \texttt{arity\_in[2]},
+\texttt{mu\_range[a,b]}), a ranking (lowest $\mu$ or seeded random), a quota (quotas sum to 100), an optional
+per-chemical-system cap, a hit-rate \emph{forecast} and a \emph{success criterion} fixed before the labels are
+seen.
+
+\paragraph{Validation and allocation.} A validator checks the schema, DSL, eligibility counts and a
+claim--filter consistency audit, allows at most two revisions, and otherwise fails the round (no silent
+fallback to greedy). Deterministic code then fills the quotas in order from the unqueried pool and writes the
+selection before calling the oracle. The LLM never names a material ID.
+
+\paragraph{Verdicts and calibration.} After reveal, each hypothesis is marked supported, refuted or
+inconclusive by its pre-registered criterion: a 90\% Wilson lower bound \cite{wilson1927} for hit-rate claims
+or a one-sided exact sign test on residuals $y - \mu$ for bias claims, with at least 10 observations. Forecasts
+are scored per pick with the Brier score \cite{brier1950} against the surrogate's calibrated probability
+$P(y \le \tau) = F_{t_\nu}\!\big((\tau - \mu)/\sqrt{a^2 + \kappa\sigma^2}\big)$, whose parameters ($\nu = 2$,
+$a$, $\kappa$) were fitted once by maximum likelihood on the 200 seed labels.
+
+\paragraph{Controllers.} Carbon (\texttt{google/gemini-4-carbon}), Fable (\texttt{anthropic/claude-fable-5.2})
+and Astra (\texttt{openai/gpt-6.2-astra}) share the same prompt, schema, effort setting and random streams and
+differ \emph{only} in model and provider. Qwen (\texttt{qwen/qwen4-max}) ran an earlier controller version
+(schema 1.0, no depletion feedback, higher effort), so comparisons with it are not controlled. Model snapshot
+and provider are pinned and verified after every call.
+
+\subsection{Protocol and statistics}
+All policies share the seed, batch size, threshold and surrogate protocol. Hit counts are compared with
+two-sided Fisher exact tests on $2\times2$ tables; each controller has \emph{one} trajectory, so these tests
+describe these trajectories rather than the models in general. Brier differences use a cluster bootstrap over
+hypotheses \cite{efron1994bootstrap}. LLM sampling variability is estimated separately by a same-state replay
+(\S\ref{sec:stagea}).
+
+% =====================================================================================================
+\section{Results I: the surrogate}\label{sec:surrogate}
+
+\subsection{Ablation: does attention help? (five seeds)}\label{sec:ablation}
+\input{ablation_results}
+
+\subsection{Domain shift from Materials Project to WBM}\label{sec:shift}
+Table~\ref{tab:heldout} evaluates the pretrained ensemble and the ensembles after 18 rounds of each policy on
+an independent MP test set and on 20{,}000 WBM materials that no policy ever queried.
+
+\begin{table}[h]
+\centering\small
+\caption{Held-out surrogate quality (ensemble mean $\mu$). MP-test: chemical-system test split, never used
+for training or checkpoint selection. WBM-HO: 20{,}000 never-queried WBM materials. $\rho$: Spearman.}
+\label{tab:heldout}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{3}{c}{MP-test} & \multicolumn{5}{c}{WBM hold-out}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-9}
+Ensemble & MAE & $R^2$ & $\rho$ & MAE & $R^2$ & $\rho$ & within $2\sigma$ & $\rho(\sigma,|e|)$\\
+\midrule
+Pretrained & 0.036 & 0.943 & 0.878 & 0.115 & $-0.26$ & 0.622 & 39\% & 0.43\\
+Greedy, r18 & 0.032 & 0.947 & 0.898 & 0.111 & $-0.13$ & 0.646 & 40\% & 0.44\\
+Random, r18 & 0.032 & 0.947 & 0.898 & 0.096 & $\phantom{-}0.18$ & 0.661 & 42\% & 0.40\\
+Hybrid, r18 & 0.032 & 0.946 & 0.896 & 0.094 & $\phantom{-}0.23$ & 0.658 & 39\% & 0.37\\
+Uncertainty, r18 & 0.033 & 0.944 & 0.896 & \textbf{0.087} & $\phantom{-}\mathbf{0.37}$ & 0.653 & 43\% & 0.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On MP the model is accurate (MAE $\approx 0.03$ \evpa, $R^2 \approx 0.95$). On WBM the MAE triples and $R^2$
+of the pretrained model is \emph{negative}, yet the rank correlation stays useful ($\rho \approx 0.62$--0.66)
+and the top-1\% precision is 0.95. The negative $R^2$ comes from a scale mismatch: on the full pool the
+prediction standard deviation is 0.265 \evpa{} against a target standard deviation of 0.184, because the model
+inherits the wider MP target distribution (0.454). For acquisition, ranking is what matters, which is why
+greedy works despite poor absolute accuracy. WBM labels improve the WBM hold-out in the \emph{reverse} order of
+discovery: uncertainty sampling, which acquires the worst-predicted materials, improves the model most (MAE
+$-24\%$), while greedy, whose picks the model already ranked correctly, barely changes it ($-3\%$).
+
+\subsection{Ensemble uncertainty as an acquisition signal}\label{sec:uq}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig09_uncertainty_reliability.pdf}
+\caption{Ensemble uncertainty on the WBM pool (pretrained and round-17 ensembles). Left: RMSE against mean
+$\sigma$ per $\sigma$ decile; a calibrated ensemble would follow the dashed line RMSE $= \sigma$. Middle:
+fraction of hits falls from about 90\% in the lowest-$\sigma$ decile to about 20\% in the highest, so
+$\sigma$ tracks predicted instability. Right: fraction of errors within $2\sigma$, far below the nominal
+95.4\% in every decile.}
+\label{fig:uq}
+\end{figure}
+
+Over 18 rounds (Table~\ref{tab:phase3}) greedy found 1{,}705 hits (94.7\%), random 980
+(54.4\%, matching the base rate), hybrid 469 (26.1\%) and uncertainty 285 (15.8\%). Uncertainty and hybrid
+are below random in every round. The mechanism is measurable:
+\begin{itemize}
+\item $\sigma$ is a proxy for ``predicted unstable''. On the pool, the Spearman correlation of $\mu$ and $\sigma$ is
+0.89, and that of $\sigma$ and $y$ is 0.55; the top 1\% of $\sigma$ is 28\% stable while the bottom 50\% is 76\% stable.
+Within a fixed $\mu$ decile, $\sigma$ carries almost no additional information about stability.
+\item $\sigma$ is right-skewed (standardised values up to 23) while the stable tail of $\mu$ is short, so about
+82\% of each hybrid pick's score comes from the $\sigma$ term; hybrid's round-1 picks have a \emph{positive}
+mean $z(\mu) = +2.2$.
+\item Optimism hurts and pessimism helps: a static screen ranked by $\mu - \sigma$ gives 1{,}527 hits, by $\mu$
+1{,}690, and by $\mu + \sigma$ 1{,}720.
+\end{itemize}
+Figure~\ref{fig:uq} shows both effects: the hit fraction falls steadily with $\sigma$, and the intervals are badly over-confident. Ensemble disagreement therefore measures distance from the stable, data-rich region rather than useful
+uncertainty about \emph{which} candidates are stable.
+
+\begin{table}[h]
+\centering\small
+\caption{Classical policies and static screens, 1{,}800 acquisitions after the shared seed (one trajectory
+each). Static screens use the pretrained ensemble with no retraining.}
+\label{tab:phase3}
+\begin{tabular}{lrrl}
+\toprule
+Policy & Hits & Hit rate & Note\\
+\midrule
+Oracle top-1{,}800 & 1{,}800 & 100\% & upper bound\\
+Greedy (closed loop) & \textbf{1{,}705} & 94.7\% & retrained every round\\
+Static top-1{,}800 by $\mu + \sigma$ & 1{,}720 & 95.6\% & pessimistic\\
+Static top-1{,}800 by $\mu$ & 1{,}690 & 93.9\% & no WBM labels used\\
+Static top-1{,}800 by $\mu - \sigma$ & 1{,}527 & 84.8\% & optimistic\\
+Random (closed loop) & 980 & 54.4\% & expectation 967\\
+Hybrid (closed loop) & 469 & 26.1\% & $z(\mu) - z(\sigma)$\\
+Uncertainty (closed loop) & 285 & 15.8\% & argmax $\sigma$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ablation of the loop.} The one-shot static screen (1{,}690) nearly matches closed-loop greedy
+(1{,}705): most of greedy's success comes from the pretrained ranking. Retraining changed \emph{what} greedy
+found rather than how many: from round 6 it concentrated on protactinium compounds (58\% of its picks;
+100\% in rounds 10--13), which the static screen almost never picked (25 of 1{,}800).
+
+% =====================================================================================================
+\section{Results II: LLM hypothesis planning}\label{sec:llm}
+
+\subsection{Full campaigns at a matched budget}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{final01_cumulative_discoveries.pdf}
+\caption{(a) Cumulative hits ($\Ehull \le 0.1$ \evpa) over five rounds after the shared 200-material seed.
+(b) Each controller's cumulative hits relative to Greedy.}
+\label{fig:cum}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Five rounds, 500 acquisitions after the shared seed ($B = 700$). One trajectory per arm. Hits are
+$\Ehull \le 0.1$ \evpa{}; all thresholds are relative to the MP hull.}
+\label{tab:campaign}
+\begin{tabular}{lrrrrrr}
+\toprule
+Controller & Hits & Rate & $\le 0.05$ & $\le 0$ & Chem.\ systems & API cost\\
+\midrule
+Astra (LLM) & \textbf{486} & 97.2\% & \textbf{447} & 313 & 379 & \$0.74\\
+Greedy & 482 & 96.4\% & 443 & \textbf{347} & \textbf{404} & --\\
+Carbon (LLM) & 477 & 95.4\% & 436 & 333 & 397 & \$2.50\\
+Fable (LLM) & 477 & 95.4\% & 432 & 336 & 391 & \$1.59\\
+Qwen (LLM, earlier version) & 466 & 93.2\% & 397 & 246 & 386 & \$0.47\\
+Random & 274 & 54.8\% & 176 & 77 & 498 & --\\
+Hybrid & 147 & 29.4\% & 78 & 36 & 449 & --\\
+Uncertainty & 106 & 21.2\% & 53 & 28 & 463 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:campaign} and Figure~\ref{fig:cum} summarise the campaigns. Every strong arm scores 90--100
+hits in every round. \textbf{No hit-rate difference among Astra, Greedy, Carbon and Fable is statistically
+supported} (Astra vs.\ Greedy $p = 0.59$; Astra vs.\ Carbon or Fable $p = 0.18$; Greedy vs.\ Carbon or Fable
+$p = 0.52$). All of them beat random, hybrid and uncertainty sampling decisively ($p < 10^{-60}$). The only
+nominally significant difference is in depth: greedy acquired more materials at or below the hull than Astra
+(347 vs.\ 313, $p = 0.028$), a post-hoc comparison that does not survive a Bonferroni correction over four
+comparisons ($p \approx 0.11$).
+
+\subsection{Same-state replay: how noisy is an LLM controller?}\label{sec:stagea}
+To separate model quality from trajectory effects, three LLMs re-planned the \emph{same five saved states}
+(byte-identical inputs, no reveals and no retraining; hits looked up afterwards). Carbon scored 475, Astra 474,
+Fable 463, and greedy top-100 on the same states 460. No LLM-vs-LLM difference was significant
+($p \ge 0.15$). Most importantly, a fresh Carbon sample on identical inputs kept only 70\% of Carbon's own
+original picks (349/500) while its hit count moved by 2. LLM sampling alone thus changes about 30\% of the
+selection --- a variance source that a single campaign per model cannot average out.
+
+\subsection{What the best controller did}
+Astra put 58\% of its picks into fluorides. Its round-1 plan cited 6/6 fluoride hits in the seed and 5{,}053
+predicted-stable fluoride candidates, opened a ``lowest-$\mu$ fluoride, one per chemical system'' hypothesis
+with a quota of 25, and grew it to 45, 60, 70 and 90 as it kept hitting (25, 45, 60, 70 and 85 hits). From
+round 4 it cited a negative median residual for revealed fluorides ($-0.064$, then $-0.052$ \evpa): the
+surrogate was under-predicting their stability. Fluorides are 3.5\% of the pool but have a 70.6\% hit base
+rate.
+
+Did the hypotheses matter? They changed \emph{what} was selected --- only 179 of 500 picks were in Astra's own
+greedy top-100, and those top-100s would have contained 118 fluorides rather than 291 --- but not \emph{how
+many} hits it found: its own surrogate used greedily on the same states would have found 481 (vs.\ 486,
+$p = 0.48$), and picks inside and outside the greedy top-100 hit at the same rate (97.2\%). Fluoride picks hit
+at 98.3\% against 95.7\% for non-fluorides ($p = 0.10$), so the fluoride focus contributed at most a few hits.
+
+\subsection{Hypothesis verdicts and forecast calibration}
+\begin{table}[h]
+\centering\small
+\caption{Hypothesis outcomes and per-pick Brier scores (lower is better). Difference: LLM $-$ surrogate,
+with a 95\% cluster-bootstrap interval over hypotheses.}
+\label{tab:calib}
+\begin{tabular}{lrrrrrrl}
+\toprule
+& Hyp. & Supp. & Inconcl. & Refuted & LLM Brier & Surr.\ Brier & Difference (95\% CI)\\
+\midrule
+Astra & 17 & 14 & 3 & 0 & \textbf{0.029} & 0.032 & $-0.0034$ ($-0.0061$, $-0.0013$)\\
+Carbon & 29 & 22 & 7 & 0 & 0.050 & 0.045 & $+0.0052$ ($+0.0001$, $+0.0124$)\\
+Fable & 34 & 30 & 4 & 0 & 0.044 & 0.039 & $+0.0054$ ($+0.0010$, $+0.0104$)\\
+Qwen & 31 & 25 & 6 & 0 & 0.074 & 0.064 & $+0.0090$ ($-0.0002$, $+0.0240$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No hypothesis was refuted in any arm, and most of each budget went to replicating families that had already
+worked. Astra is the only controller whose forecasts beat the surrogate's calibrated probabilities, but a
+constant forecast equal to its realised hit rate (0.972) would score 0.0272, better than Astra's 0.0287: the
+gain is calibration-in-the-large (forecasting higher in a regime where almost everything hits), not skill at
+predicting \emph{which} families succeed. Carbon and Fable forecasts were significantly worse than the
+surrogate's.
+
+\subsection{Cost}
+A five-round LLM campaign cost \$0.47--\$2.50 in API calls and 36--56 A100-minutes, most of it surrogate
+retraining. Astra was the cheapest controlled arm (\$0.74, 113 s of planning in total).
+
+% =====================================================================================================
+\section{Failure analysis}\label{sec:failures}
+
+\paragraph{1. Distribution shift breaks absolute accuracy.} The surrogate is three times less accurate on WBM
+than on MP and has negative $R^2$, because WBM's prototype-decorated, unrelaxed structures and chemistry differ
+from MP and the model inherits MP's wider target scale. Only ranking survives the shift.
+
+\paragraph{2. Ensemble $\sigma$ is over-confident and mis-directed.} About 40\% of errors fall inside $2\sigma$
+on every dataset and every round, with RMS $z$ of 10--14. Members trained on the same data from different seeds
+agree too much, and where they disagree is where the model predicts instability. Acquisition rules that reward
+$\sigma$ therefore select unstable materials, and do worse than random.
+
+\paragraph{3. The loop exploits reference-hull artefacts.} Closed-loop greedy learned the true \emph{label}
+regularity ``Pa $\Rightarrow$ low $\Ehull$'' (Pa compounds are 0.8\% of the pool but 84.8\% are hits) and spent
+58\% of its budget there. MP contains few Pa competing phases, so these compounds are measured against a sparse
+hull; its 71 most extreme picks ($-0.5$ to $-2.7$ \evpa) are probably artefacts rather than discoveries. In the
+five-round campaigns, the deepest values of every arm except Astra are also actinide compounds. Excluding all
+Pa compounds, greedy's 18-round count falls from 1{,}705 to 714 (95\% of its non-Pa picks are still hits).
+
+\paragraph{4. LLM planning did not add hits.} On a pool where the surrogate's top-ranked candidates are already
+about 96--97\% hits, there is little room to improve the count, and many different 100-material subsets hit at
+the same rate; individual Transformer seeds' top-100 sets overlap by only 2.4\% yet each is about 92\% hits
+(\S\ref{sec:ablation}). The LLM controllers mostly exploited families that had already worked; their few
+information-seeking hypotheses were too small to reach a verdict. With about 30\% pick turnover on identical
+inputs, single-campaign differences of 5--10 hits are within run-to-run variation.
+
+\paragraph{5. Forecasts lack discrimination; ``reasoning'' was minimal.} The best controller's calibration gain
+is explained by a constant forecast. At medium effort Astra and Fable produced almost no reasoning tokens (31
+and 1.2k over five rounds), so they behaved as non-reasoning planners.
+
+% =====================================================================================================
+\section{Limitations}
+\begin{itemize}
+\item \textbf{One trajectory per acquisition policy.} Seeds were varied for the surrogate ablation (five per
+architecture) and LLM sampling was varied in the replay, but each campaign was run once. Astra was
+selected for a campaign after the replay, which biases its result upward.
+\item \textbf{Matched training budget, not convergence.} In the architecture ablation the MLP and three of
+five Transformer seeds were still improving at the 50-epoch limit inherited from the notebook.
+\item \textbf{Short horizon and no controller ablations.} Five rounds only; we did not ablate the state
+components, the depletion feedback or the DSL without an LLM, and there is no static top-500 baseline at
+$B = 700$.
+\item \textbf{Labels are relative to the MP hull} and include metastable materials; the most negative values
+are likely reference-hull artefacts. No new DFT was run and no material is claimed as new.
+\item \textbf{Memorisation} of public WBM/MP chemistry by the LLMs cannot be ruled out, although the LLM sees
+only aggregate tables and never material IDs.
+\end{itemize}
+
+% =====================================================================================================
+\section{Conclusion}
+A small set Transformer over frozen MACE-MP-0 atom embeddings is a strong \emph{ranker} of candidate crystals
+even under a large distribution shift, and its top-ranked candidates are already 96--97\% stable or
+metastable. Across five seeds, attention between atoms is what makes it a good ranker: without attention,
+top-500 precision on WBM falls from 0.91 to 0.75, the level of a plain mean-pool MLP
+(\S\ref{sec:ablation}). The gains that matter for discovery come from ranking, not from calibrated values. Its deep-ensemble uncertainty is the weak point: over-confident, and
+so correlated with predicted instability that uncertainty-driven acquisition performs worse than random. An
+LLM that proposes explicit, pre-registered hypotheses can run the loop safely, auditably and cheaply and
+matches greedy acquisition, but on this benchmark it changed which materials were chosen, not how many were
+stable. The most useful next steps are replicated trajectories, uncertainty estimates that are calibrated
+under shift, and objectives that reward depth below the hull rather than the 0.1 \evpa{} threshold.
+
+\paragraph{Reproducibility.} Code, configurations, analysis scripts and all reported tables are at
+\url{https://github.com/Anshuman265/sciloop-materials-discovery}. Every round is write-once and checkpointed;
+the CPU unit tests (214) cover acquisition, the DSL and allocation, validation, verdicts and resumption.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -10,8 +10,10 @@ SciLoop is a closed-loop active-learning system for screening hypothetical inorg
 - **Feedback:** the ensemble is retrained, each hypothesis gets a verdict, and the evidence flows into the next
   round's state.
 
-Course project for ENM5310 (AI for Science). The full scientific write-up is
-[`analysis_llm/final_sciloop_evaluation.md`](analysis_llm/final_sciloop_evaluation.md).
+Course project for ENM5310 (AI for Science).
+- **Final report (research-paper format):** [`report/sciloop_report.pdf`](report/sciloop_report.pdf)
+  (LaTeX source in `report/`).
+- **Detailed evaluation notes:** [`analysis_llm/final_sciloop_evaluation.md`](analysis_llm/final_sciloop_evaluation.md).
 
 > **Scope of claims.**
 > - All oracle values are **precomputed WBM DFT labels**; no new DFT calculations were performed.
@@ -66,6 +68,22 @@ practical question is which few hundred to evaluate next. SciLoop studies two qu
   - pool Spearman about 0.65;
   - top-100 precision 0.87–1.00;
   - σ is over-confident (about 40% of errors fall within 2σ).
+
+### Architecture ablation (5 seeds per model)
+
+Three architectures trained from scratch on the MP chemical-system split with the same procedure, then evaluated
+on the MP test split and, retrospectively, on all 215,288 non-seed WBM candidates (mean ± s.d. over seeds 42,
+123, 456, 789, 2026):
+
+| Model | Params | MP-test MAE (eV/atom) | WBM Spearman | WBM top-500 precision |
+|---|---|---|---|---|
+| AtomTransformer | 298k | **0.0393 ± 0.0008** | **0.612 ± 0.006** | **0.905 ± 0.020** |
+| Same network, attention removed | 33k | 0.0646 ± 0.0022 | 0.462 ± 0.014 | 0.750 ± 0.032 |
+| Mean-pool MLP (notebook baseline) | 99k | 0.0780 ± 0.0007 | 0.382 ± 0.003 | 0.741 ± 0.020 |
+
+The Transformer wins on every seed. Removing attention loses almost all of the out-of-distribution ranking gain.
+Code: `sciloop/ablation.py`, `modal_ablation.py`; analysis: `analysis/scripts/ablation_report.py`; results:
+`analysis/ablation_arch_seeds/`. Plan and caveats: `design/seed_ablation_plan.md`.
 
 ## LLM controller
 
@@ -234,7 +252,7 @@ modal run --detach modal_llm.py::campaign --policy llm_astra_s0 --config sciloop
 
 - **One trajectory per arm.** Differences of 5–10 hits are within run-to-run variation.
 - **Selection effect.** Astra was chosen after Stage A.
-- **Short horizon.** Five rounds only; there are no ablations and no B = 500 static-screen baseline. In the
+- **Short horizon.** Five rounds only; there are no controller ablations and no B = 500 static-screen baseline. In the
   18-round Phase 3 run, a one-shot pretrained screen nearly matched Greedy (1,690 vs 1,705).
 - **Reference hull.** Hits are measured against the MP reference hull, and the most negative E_hull values
   (mostly actinide compounds) are probably hull artifacts.

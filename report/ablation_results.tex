@@ -1,0 +1,85 @@
+% Numbers from analysis/ablation_arch_seeds/{per_seed,summary,paired_tests}.csv and ensemble_metrics.json
+% (analysis/scripts/ablation_report.py, modal_ablation.py). Experiment run 2026-12-08, 15 runs, 2.2 A100-hours.
+
+\paragraph{Design.} To isolate what self-attention contributes, we trained three architectures from scratch on
+the MP chemical-system split, each with five seeds (42, 123, 456, 789, 2026), using the identical training
+procedure (\S\ref{sec:method}):
+\begin{itemize}
+\item \textbf{Transformer}: the AtomTransformer used throughout the project (298{,}369 parameters).
+\item \textbf{No attention}: the same network with both encoder layers replaced by the identity, so it keeps
+the input projection, masked mean pooling and LayerNorm head but has no interaction between atoms (33{,}409
+parameters).
+\item \textbf{Mean-pool MLP}: the Deep-Sets-style baseline from the original notebook, mean pooling followed by
+a two-hidden-layer MLP ($128\to256\to256\to1$; 99{,}073 parameters).
+\end{itemize}
+Each model was evaluated on the MP test split (in distribution) and, retrospectively, on all 215{,}288 non-seed
+WBM candidates (out of distribution), where we measure both accuracy and the quantity that drives acquisition:
+how many of the $k$ lowest-predicted candidates are hits. Differences are paired by seed. With $n = 5$ the
+exact sign-flip test cannot go below $p = 0.0625$, which is the value obtained whenever one model wins on all
+five seeds, so we also report paired $t$-tests and 95\% $t$-intervals.
+
+\input{ablation_table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ablation_seeds.pdf}
+\caption{Five seeds per architecture (dots) and their mean (bar). Left: in-distribution error on the MP
+chemical-system test split. Middle and right: ranking of the out-of-distribution WBM pool, the signal used for
+acquisition.}
+\label{fig:ablation}
+\end{figure}
+
+\paragraph{Results.} Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} show a clear ordering,
+Transformer $>$ no attention $>$ MLP, that is far larger than the seed-to-seed spread.
+\begin{itemize}
+\item \textbf{In distribution}, the Transformer halves the MLP's error (MP-test MAE $0.0393 \pm 0.0008$ vs.\
+$0.0780 \pm 0.0007$ \evpa; paired difference $-0.039$, 95\% CI $[-0.040, -0.037]$, $p < 10^{-5}$). Removing
+attention alone costs $+0.025$ \evpa{} ($[0.023, 0.028]$, $p = 10^{-5}$). The Transformer is better on every seed.
+\item \textbf{Out of distribution}, the gain is larger for \emph{ranking} than for accuracy. The WBM Spearman
+correlation is $0.612$ vs.\ $0.462$ without attention and $0.382$ for the MLP, and top-500 precision is
+$0.905$ vs.\ $0.750$ and $0.741$ (Transformer $-$ no attention: $+0.155$, $[0.130, 0.181]$, $p = 7\times10^{-5}$).
+On absolute WBM error, all models are poor (MAE $0.128$--$0.143$ \evpa), and the Transformer's advantage over the
+attention-free model is not significant ($-0.006$, $[-0.015, 0.002]$, $p = 0.11$).
+\item \textbf{Attention, not size.} The attention-free model has fewer parameters than the MLP but beats it in
+distribution ($-0.013$ \evpa, $p = 8\times10^{-5}$); the Transformer's further gain comes from atom--atom
+interactions that mean pooling of per-atom descriptors cannot represent, even though MACE descriptors already
+encode each atom's local environment. On WBM top-$k$ precision the two pooling-only models are
+indistinguishable (top-500: $+0.009$, $p = 0.65$): without attention, the extra in-distribution accuracy does not
+transfer to ranking new chemistry.
+\end{itemize}
+The five-seed Transformer ensemble reproduces the project's original pretrained ensemble on the WBM pool
+(Spearman $0.634$ vs.\ $0.632$, MAE $0.123$ vs.\ $0.122$, top-100 precision $0.93$ vs.\ $0.92$), and seed 42
+reproduces the notebook's original single-seed test MAE ($0.0397$ vs.\ $0.0393$).
+
+\begin{table}[t]
+\centering\small
+\caption{Five-seed ensembles per architecture ($\mu$ = mean of members, $\sigma$ = their standard deviation),
+WBM pool (215{,}288 materials). Top-100 overlap: mean pairwise overlap of the individual seeds' top-100 sets.}
+\label{tab:ablation_ens}
+\begin{tabular}{lccc}
+\toprule
+& Transformer & No attention & Mean-pool MLP\\
+\midrule
+Spearman($\mu$, $y$) & \textbf{0.634} & 0.485 & 0.385\\
+Top-100 / top-500 / top-1800 precision & \textbf{0.93 / 0.93 / 0.94} & 0.81 / 0.83 / 0.82 & 0.64 / 0.75 / 0.75\\
+Errors within $2\sigma$ (WBM / MP-test) & \textbf{39\% / 66\%} & 37\% / 53\% & 19\% / 29\%\\
+Spearman($\sigma$, $|\mu - y|$) & \textbf{0.45} & 0.35 & 0.26\\
+Top-100 overlap between seeds & 2.4\% & 19.9\% & 68.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ensembles and uncertainty.} Ensembling helps every architecture slightly (Table~\ref{tab:ablation_ens}),
+and every ensemble is over-confident: even the Transformer's covers only 39\% of WBM errors with $2\sigma$
+(nominal 95\%), and the MLP's members agree so closely that it covers 19\%. Two observations matter for
+acquisition. First, the Transformer seeds' individual top-100 sets overlap by only 2.4\% on average, yet each is
+about 92\% hits: there are many distinct, equally good 100-material batches near the top of the ranking. This is
+the same phenomenon that limits LLM planning in \S\ref{sec:llm}. Second, the attention models' $\sigma$ tracks
+their errors better ($\rho = 0.45$) than the MLP's ($0.26$), but, as \S\ref{sec:uq} shows, this is because
+$\sigma$ grows with predicted instability rather than identifying uncertain stable candidates.
+
+\paragraph{Caveats.} The training budget (50 epochs, the notebook's setting) bound some runs: the MLP's best
+epoch was the last or nearly the last in every seed (mean 48.4), and three of five Transformer seeds also ran
+all 50 epochs, so both might improve with longer training; the attention-free model converged early (mean best
+epoch 23.8). The comparison is therefore at a matched training budget, not at full convergence. Each run took
+about 15 (Transformer), 4 (no attention) and 7 (MLP) A100-minutes.

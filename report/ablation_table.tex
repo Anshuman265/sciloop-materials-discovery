@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Architecture ablation, mean $\pm$ s.d.\ over seeds (n per arm in brackets). MP-test: chemical-system test split (32{,}232). WBM: all 215{,}288 non-seed pool materials, scored retrospectively against stored labels (base rate 53.7\%). Top-$k$ precision: fraction of the $k$ lowest-predicted candidates with $\Ehull \le 0.1$.}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\toprule
+Metric & Transformer [5] & No attention [5] & Mean-pool MLP [5]\\
+\midrule
+Parameters & 298{,}369 & 33{,}409 & 99{,}073\\
+MP-test MAE & \textbf{0.0393 $\pm$ 0.0008} & 0.0646 $\pm$ 0.0022 & 0.0780 $\pm$ 0.0007\\
+MP-test $R^2$ & \textbf{0.938 $\pm$ 0.002} & 0.898 $\pm$ 0.005 & 0.877 $\pm$ 0.004\\
+WBM MAE & \textbf{0.128 $\pm$ 0.003} & 0.135 $\pm$ 0.005 & 0.143 $\pm$ 0.002\\
+WBM Spearman & \textbf{0.612 $\pm$ 0.006} & 0.462 $\pm$ 0.014 & 0.382 $\pm$ 0.003\\
+WBM top-100 prec. & \textbf{0.920 $\pm$ 0.041} & 0.734 $\pm$ 0.057 & 0.634 $\pm$ 0.078\\
+WBM top-500 prec. & \textbf{0.905 $\pm$ 0.020} & 0.750 $\pm$ 0.032 & 0.741 $\pm$ 0.020\\
+WBM top-1800 prec. & \textbf{0.896 $\pm$ 0.022} & 0.779 $\pm$ 0.021 & 0.744 $\pm$ 0.010\\
+Best epoch & 43.0 $\pm$ 6.7 & 23.8 $\pm$ 12.1 & 48.4 $\pm$ 1.8\\
+\bottomrule
+\end{tabular}
+\end{table}

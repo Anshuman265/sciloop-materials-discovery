@@ -25,3 +25,15 @@ analysis/external/wbm-summary.csv.gz
 analysis/data/heldout_predictions.npz
 *.pt
 *.ckpt
+
+# Ablation prediction arrays (regenerable, ~1 MB each)
+analysis/ablation_arch_seeds/*/*.npy
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.toc
+report/*.synctex.gz
